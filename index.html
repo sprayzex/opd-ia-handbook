@@ -309,39 +309,71 @@ function home(){
 }
 
 function showChapter(i){
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- document.getElementById("nav"+i).classList.add("active");
- content.innerHTML=`
- <div class="breadcrumb">HANDBOOK / CHAPTER ${i+1}</div>
- <div class="eyebrow">CHAPTER ${String(i+1).padStart(2,"0")}</div>
- <h1>${chapters[i][0]}</h1>
- <p class="intro">${chapters[i][1]}</p>
- <div class="rule"></div>
- <div class="notice">
- <strong>CHAPTER DEVELOPMENT</strong>
- <p>This chapter is part of the new handbook structure. Its official procedures and requirements will be added during the handbook drafting process. Do not treat this placeholder as an established department policy.</p>
- </div>
- <h2>Chapter Overview</h2>
- <p>This chapter will establish the applicable Internal Affairs procedures, responsibilities, requirements and documentation standards.</p>
- <h2>Sections</h2>
- <div class="section-box">
- <h3>Purpose and Scope</h3>
- <p>Defines the purpose, applicability and limits of the procedures contained in this chapter.</p>
- </div>
- <div class="section-box">
- <h3>Responsibilities and Requirements</h3>
- <p>Defines the personnel responsible for carrying out the procedures and the requirements they must follow.</p>
- </div>
- <div class="section-box">
- <h3>Procedural Guidance</h3>
- <p>Detailed step-by-step instructions will be provided here.</p>
- </div>
- <div class="section-box">
- <h3>Communication and Documentation</h3>
- <p>Applicable message templates, reporting formats and documentation requirements will be included here.</p>
- </div>
- <div class="footer">CHAPTER ${i+1} · INTERNAL AFFAIRS DIVISION</div>`;
- document.getElementById("sidebar").classList.remove("open");
+ # Chapter 1 — Introduction
+
+## 1.1 Purpose
+
+The Internal Affairs Division (IA) is responsible for overseeing the conduct of Orlando Police Department members and ensuring that departmental policies and standards are followed.
+
+The Division handles complaints, conducts investigations, reviews reported misconduct, and ensures that appropriate disciplinary action is taken when necessary.
+
+## 1.2 Mission
+
+The mission of Internal Affairs is to maintain professionalism, accountability, and integrity within the Orlando Police Department.
+
+Internal Affairs aims to:
+- Investigate reports of misconduct.
+- Ensure members follow departmental policies.
+- Maintain fairness and consistency in disciplinary decisions.
+- Address inappropriate conduct and prevent repeated violations.
+- Maintain the overall integrity of the Department.
+
+## 1.3 Authority
+
+Internal Affairs operates under the authority of the Orlando Police Department Command Staff.
+
+The Division is authorized to:
+- Receive and review complaints.
+- Open investigations into reported misconduct.
+- Request statements and supporting evidence.
+- Interview involved members and witnesses.
+- Review relevant departmental records.
+- Determine investigative findings.
+- Issue or recommend disciplinary action within its delegated authority.
+
+All IA personnel must operate within the authority granted to them.
+
+## 1.4 Jurisdiction
+
+Internal Affairs has jurisdiction over all members of the Orlando Police Department, regardless of rank or assignment.
+
+This includes conduct occurring during official departmental activities, in-game operations, and official departmental communications.
+
+Matters outside the Division's jurisdiction may be referred to the appropriate department or server administration.
+
+## 1.5 Professional Standards
+
+All Internal Affairs personnel are expected to maintain professionalism and impartiality throughout their duties.
+
+Investigators must:
+- Remain unbiased during investigations.
+- Maintain confidentiality.
+- Avoid conflicts of interest.
+- Treat all involved individuals fairly.
+- Base findings on available evidence.
+- Follow the procedures established in this handbook.
+
+No investigator shall use their position to target, intimidate, or unfairly influence another member.
+
+## 1.6 Scope of the Handbook
+
+This handbook establishes the procedures and standards that all Internal Affairs personnel are expected to follow.
+
+It includes guidelines for complaint handling, investigations, evidence collection, interviews, disciplinary action, administrative procedures, and official communications.
+
+All IA personnel are responsible for familiarizing themselves with the contents of this handbook.
+
+**End of Chapter 1.**
 }
 
 function showTemplates(){
