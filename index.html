@@ -1,34 +1,403 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OPD | Internal Affairs Handbook</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101318;
-      color: #f1f1f1;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-    }
-    main {
-      text-align: center;
-      max-width: 650px;
-      padding: 30px;
-    }
-    h1 { font-size: 32px; }
-    p { color: #aab0ba; line-height: 1.7; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internal Affairs | Orlando Police Department</title>
+<style>
+:root {
+  --bg: #0c1017;
+  --sidebar: #101620;
+  --panel: #151d29;
+  --border: #263243;
+  --text: #e7edf5;
+  --muted: #8997aa;
+  --accent: #5599e8;
+  --accent-bg: #1b3450;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+}
+button, input { font: inherit; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 275px;
+  flex-shrink: 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 25px 16px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+  z-index: 5;
+}
+.brand {
+  padding: 5px 10px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.brand small {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+}
+.brand h2 { font-size: 17px; margin: 9px 0 4px; }
+.brand p { color: var(--muted); font-size: 11px; margin: 0; }
+.nav-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  padding: 12px 10px 8px;
+}
+.nav button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #aeb9c8;
+  text-align: left;
+  padding: 11px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 2px 0;
+  font-size: 12px;
+}
+.nav button:hover, .nav button.active {
+  background: var(--accent-bg);
+  color: #fff;
+}
+.nav button.active { border-left: 2px solid var(--accent); }
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 25px;
+  padding: 17px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.main { margin-left: 275px; width: calc(100% - 275px); }
+.topbar {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(12,16,23,.95);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.topbar-label { color: var(--muted); font-size: 12px; }
+.version {
+  color: #81b9fa;
+  background: #172c43;
+  border: 1px solid #294969;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+.content { max-width: 1000px; margin: auto; padding: 65px 55px 100px; }
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+h1 { font-size: 36px; letter-spacing: -.8px; margin: 0 0 17px; }
+h2 { font-size: 23px; margin-top: 45px; }
+h3 { font-size: 16px; margin-top: 30px; }
+p { color: #aeb9c8; line-height: 1.85; }
+.intro { font-size: 15px; max-width: 720px; }
+.rule { height: 1px; background: var(--border); margin: 35px 0; }
+.notice {
+  padding: 18px 20px;
+  border: 1px solid #294969;
+  border-left: 3px solid var(--accent);
+  background: #111d2a;
+  border-radius: 5px;
+  margin: 28px 0;
+}
+.notice strong { color: #a8d1ff; }
+.notice p { margin-bottom: 0; font-size: 13px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 25px;
+}
+.card {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: .15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card .number { color: var(--accent); font-size: 11px; font-weight: bold; }
+.card h3 { margin: 12px 0 6px; font-size: 15px; }
+.card p { font-size: 12px; margin: 0; }
+.search {
+  width: 230px;
+  padding: 9px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 5px;
+  outline: none;
+}
+.search:focus { border-color: var(--accent); }
+.breadcrumb { color: var(--muted); font-size: 11px; margin-bottom: 30px; }
+.section-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 6px;
+  margin: 17px 0;
+}
+.section-box h3 { margin: 0 0 10px; }
+.section-box p { margin: 0; font-size: 13px; }
+.template {
+  background: #0a111a;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+.template-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  background: #141d29;
+  color: #a9c8eb;
+  font-size: 12px;
+}
+.copy {
+  background: #203b59;
+  color: white;
+  border: 1px solid #365879;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.copy:hover { background: #315579; }
+.template pre {
+  padding: 17px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #c4cfdd;
+  font: 12px/1.8 Consolas, monospace;
+}
+.footer {
+  margin-top: 70px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: #657387;
+  font-size: 11px;
+}
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media(max-width:800px) {
+  .sidebar { transform: translateX(-100%); transition: .2s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; width: 100%; }
+  .topbar { padding: 0 18px; }
+  .menu-btn { display: block; }
+  .content { padding: 40px 22px 70px; }
+  h1 { font-size: 28px; }
+  .grid { grid-template-columns: 1fr; }
+  .search { width: 145px; }
+}
+</style>
 </head>
 <body>
-  <main>
-    <p>ORLANDO POLICE DEPARTMENT</p>
-    <h1>Internal Affairs Handbook</h1>
-    <p>Official Internal Affairs procedures, policies and operational guidelines.</p>
-    <p>Version 3.0 · 2026</p>
-  </main>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <small>ORLANDO POLICE DEPARTMENT</small>
+    <h2>Internal Affairs</h2>
+    <p>Investigations & Operations</p>
+  </div>
+  <div class="nav-label">HANDBOOK NAVIGATION</div>
+  <nav class="nav" id="navigation"></nav>
+  <div class="sidebar-footer">
+    INTERNAL AFFAIRS DIVISION<br>
+    Official Department Reference<br>
+    Version 3.0
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:15px">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <span class="topbar-label">INTERNAL AFFAIRS / HANDBOOK</span>
+  </div>
+  <span class="version">VERSION 3.0</span>
+</header>
+<div class="content" id="content"></div>
+</main>
+</div>
+
+<script>
+const chapters = [
+["Introduction","Purpose, mission and authority"],
+["Division Structure","Ranks, responsibilities and command"],
+["Standards & Jurisdiction","Conduct, authority and impartiality"],
+["Complaint Management","Receiving and screening complaints"],
+["Investigation Procedures","Opening and conducting investigations"],
+["Evidence Management","Collection, preservation and documentation"],
+["Interviews & Communication","Statements, notices and correspondence"],
+["Findings & Case Closure","Determinations and closing reports"],
+["Disciplinary System","Violations and punishment matrix"],
+["Administrative Procedures","Leave, appeals and supervisory review"],
+["Records & Confidentiality","Case files and information security"],
+["Templates & References","Standardized IA communications"]
+];
+
+const nav = document.getElementById("navigation");
+const content = document.getElementById("content");
+
+chapters.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.textContent=String(i+1).padStart(2,"0")+"  "+c[0];
+  b.onclick=()=>showChapter(i);
+  b.id="nav"+i;
+  nav.appendChild(b);
+});
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+function home(){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ content.innerHTML=`
+ <div class="eyebrow">ORLANDO POLICE DEPARTMENT</div>
+ <h1>Internal Affairs Handbook</h1>
+ <p class="intro">Official procedures, investigative standards, administrative guidelines and communication references for the Internal Affairs Division.</p>
+ <div class="notice">
+ <strong>OFFICIAL DIVISION REFERENCE</strong>
+ <p>This handbook is intended to establish consistent procedures for receiving complaints, conducting investigations, evaluating evidence and documenting disciplinary decisions.</p>
+ </div>
+ <h2>Handbook Contents</h2>
+ <p>Select a chapter below or use the navigation panel to explore the handbook.</p>
+ <div class="grid">
+ ${chapters.map((c,i)=>`<div class="card" onclick="showChapter(${i})">
+ <div class="number">CHAPTER ${String(i+1).padStart(2,"0")}</div>
+ <h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("")}
+ </div>
+ <div class="footer">ORLANDO POLICE DEPARTMENT · INTERNAL AFFAIRS DIVISION · HANDBOOK 3.0</div>`;
+}
+
+function showChapter(i){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("nav"+i).classList.add("active");
+ content.innerHTML=`
+ <div class="breadcrumb">HANDBOOK / CHAPTER ${i+1}</div>
+ <div class="eyebrow">CHAPTER ${String(i+1).padStart(2,"0")}</div>
+ <h1>${chapters[i][0]}</h1>
+ <p class="intro">${chapters[i][1]}</p>
+ <div class="rule"></div>
+ <div class="notice">
+ <strong>CHAPTER DEVELOPMENT</strong>
+ <p>This chapter is part of the new handbook structure. Its official procedures and requirements will be added during the handbook drafting process. Do not treat this placeholder as an established department policy.</p>
+ </div>
+ <h2>Chapter Overview</h2>
+ <p>This chapter will establish the applicable Internal Affairs procedures, responsibilities, requirements and documentation standards.</p>
+ <h2>Sections</h2>
+ <div class="section-box">
+ <h3>Purpose and Scope</h3>
+ <p>Defines the purpose, applicability and limits of the procedures contained in this chapter.</p>
+ </div>
+ <div class="section-box">
+ <h3>Responsibilities and Requirements</h3>
+ <p>Defines the personnel responsible for carrying out the procedures and the requirements they must follow.</p>
+ </div>
+ <div class="section-box">
+ <h3>Procedural Guidance</h3>
+ <p>Detailed step-by-step instructions will be provided here.</p>
+ </div>
+ <div class="section-box">
+ <h3>Communication and Documentation</h3>
+ <p>Applicable message templates, reporting formats and documentation requirements will be included here.</p>
+ </div>
+ <div class="footer">CHAPTER ${i+1} · INTERNAL AFFAIRS DIVISION</div>`;
+ document.getElementById("sidebar").classList.remove("open");
+}
+
+function showTemplates(){
+ showChapter(11);
+ content.innerHTML=`
+ <div class="breadcrumb">HANDBOOK / CHAPTER 12 / TEMPLATES</div>
+ <div class="eyebrow">REFERENCE MATERIALS</div>
+ <h1>Communication Templates</h1>
+ <p class="intro">Standardized correspondence for Internal Affairs personnel. Templates should be adapted to the specific circumstances of each case.</p>
+ <h2>Initial Officer Notification</h2>
+ <p>Use this when formally notifying an officer that an investigation has been opened involving their conduct.</p>
+ <div class="template">
+ <div class="template-head"><span>OFFICER INVESTIGATION NOTICE</span><button class="copy" onclick="copyTemplate(this)">Copy text</button></div>
+ <pre>Hello [OFFICER],
+
+Internal Affairs is notifying you that an investigation has been opened concerning an incident involving your conduct.
+
+The investigation concerns the following allegation(s):
+
+[LIST ALLEGATIONS]
+
+You are being contacted to provide an opportunity to submit a statement regarding the incident. Please provide your account of the events and any relevant information or evidence you believe should be considered.
+
+If you have any questions regarding this process, please contact [IA INVESTIGATOR].
+
+Thank you,
+Internal Affairs Division
+Orlando Police Department</pre>
+ </div>
+ <h2>Request for Additional Information</h2>
+ <div class="template">
+ <div class="template-head"><span>INFORMATION REQUEST</span><button class="copy" onclick="copyTemplate(this)">Copy text</button></div>
+ <pre>Hello [NAME],
+
+Internal Affairs is requesting additional information regarding your submission in connection with case [CASE NUMBER].
+
+Please provide any additional details or supporting evidence relevant to the incident.
+
+Thank you,
+Internal Affairs Division</pre>
+ </div>
+ <div class="notice">
+ <strong>TEMPLATE GUIDANCE</strong>
+ <p>These are initial drafting examples, not finalized department-approved communications. All templates must be reviewed against the completed handbook procedures before official use.</p>
+ </div>`;
+}
+
+function copyTemplate(button){
+ const text=button.parentElement.nextElementSibling.innerText;
+ navigator.clipboard.writeText(text).then(()=>{
+ button.textContent="Copied!";
+ setTimeout(()=>button.textContent="Copy text",1500);
+ }).catch(()=>alert("Unable to copy. Please select the text manually."));
+}
+
+home();
+</script>
 </body>
 </html>
