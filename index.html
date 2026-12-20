@@ -4,1334 +4,795 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Internal Affairs Handbook 3.0 | Orlando Police Department</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0c1017;
-    --sidebar: #101620;
-    --panel: #151d29;
-    --panel-hover: #1a2433;
-    --border: #263243;
-    --border-light: #324156;
-    --text: #e7edf5;
-    --text-body: #c2cddb;
-    --muted: #8997aa;
-    --accent: #5599e8;
-    --accent-bright: #7cb6f8;
-    --accent-bg: #1b3450;
-    --amber: #eab308;
-    --amber-bg: rgba(234, 179, 8, 0.08);
-    --amber-border: rgba(234, 179, 8, 0.35);
-    --red: #f87171;
-    --red-bg: rgba(248, 113, 113, 0.08);
-    --red-border: rgba(248, 113, 113, 0.35);
-    --green: #34d399;
-    --green-bg: rgba(52, 211, 153, 0.12);
-  }
-
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14px;
-    line-height: 1.65;
-    overflow-x: hidden;
-  }
-
-  button, input { font: inherit; }
-
-  .layout {
-    display: flex;
-    min-height: 100vh;
-  }
-
-  /* Sidebar */
-  .sidebar {
-    width: 285px;
-    flex-shrink: 0;
-    background: var(--sidebar);
-    border-right: 1px solid var(--border);
-    padding: 22px 14px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    overflow-y: auto;
-    z-index: 30;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .brand {
-    padding: 4px 10px 20px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 16px;
-  }
-
-  .brand small {
-    display: block;
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    font-size: 10px;
-    text-transform: uppercase;
-  }
-
-  .brand h2 {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 7px 0 3px;
-    color: var(--text);
-    letter-spacing: -0.2px;
-  }
-
-  .brand p {
-    color: var(--muted);
-    font-size: 11px;
-    margin: 0;
-  }
-
-  .nav-label {
-    color: #64748b;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    padding: 12px 10px 6px;
-    text-transform: uppercase;
-  }
-
-  .nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-  }
-
-  .nav button {
-    width: 100%;
-    border: 0;
-    border-left: 2px solid transparent;
-    background: transparent;
-    color: #aeb9c8;
-    text-align: left;
-    padding: 9px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12.5px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-  }
-
-  .nav button:hover {
-    background: rgba(27, 52, 80, 0.55);
-    color: #fff;
-  }
-
-  .nav button.active {
-    background: var(--accent-bg);
-    color: #fff;
-    border-left-color: var(--accent);
-    font-weight: 600;
-  }
-
-  .nav-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    opacity: 0.9;
-    min-width: 20px;
-  }
-
-  .sidebar-footer {
-    border-top: 1px solid var(--border);
-    margin-top: 20px;
-    padding: 16px 10px 4px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-  }
-
-  /* Backdrop for mobile drawer */
-  .backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 8, 13, 0.72);
-    backdrop-filter: blur(2px);
-    z-index: 25;
-  }
-
-  .backdrop.visible { display: block; }
-
-  /* Main Area */
-  .main {
-    margin-left: 285px;
-    width: calc(100% - 285px);
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  .topbar {
-    min-height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 10px 36px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(12, 16, 23, 0.94);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
-
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .topbar-label {
-    color: var(--muted);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.6px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .search-wrap {
-    position: relative;
-  }
-
-  .search {
-    width: 270px;
-    padding: 8px 32px 8px 12px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 6px;
-    outline: none;
-    font-size: 12.5px;
-    transition: border-color 0.15s, width 0.2s;
-  }
-
-  .search:focus {
-    border-color: var(--accent);
-    width: 320px;
-  }
-
-  .search-clear {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: 0;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 14px;
-    display: none;
-    padding: 2px 5px;
-  }
-
-  .search-clear.visible { display: block; }
-
-  .btn-print {
-    background: var(--panel);
-    color: var(--text-body);
-    border: 1px solid var(--border);
-    padding: 7px 11px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 11.5px;
-    font-weight: 500;
-    transition: border-color 0.15s, color 0.15s;
-  }
-
-  .btn-print:hover {
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .version {
-    color: var(--accent-bright);
-    background: #172c43;
-    border: 1px solid #294969;
-    padding: 6px 10px;
-    border-radius: 5px;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    white-space: nowrap;
-  }
-
-  .menu-btn {
-    display: none;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: white;
-    font-size: 18px;
-    padding: 5px 10px;
-    cursor: pointer;
-  }
-
-  /* Content Container */
-  .content {
-    max-width: 980px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 48px 48px 90px;
-  }
-
-  .breadcrumb {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-
-  .eyebrow {
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  h1 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.6px;
-    margin: 0 0 14px;
-    color: #f4f7fb;
-    line-height: 1.25;
-  }
-
-  h2 {
-    font-size: 20px;
-    font-weight: 700;
-    margin: 40px 0 14px;
-    color: #eef3fa;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  h3 {
-    font-size: 15.5px;
-    font-weight: 600;
-    margin: 24px 0 10px;
-    color: #e4ebf5;
-  }
-
-  p {
-    color: var(--text-body);
-    line-height: 1.78;
-    margin: 0 0 14px;
-  }
-
-  .intro {
-    font-size: 15px;
-    color: #b7c4d6;
-    max-width: 780px;
-  }
-
-  .rule {
-    height: 1px;
-    background: var(--border);
-    margin: 30px 0;
-  }
-
-  /* Callout Boxes */
-  .callout {
-    padding: 16px 20px;
-    border: 1px solid #294969;
-    border-left: 3.5px solid var(--accent);
-    background: #111d2a;
-    border-radius: 6px;
-    margin: 22px 0;
-  }
-
-  .callout strong {
-    display: block;
-    color: #a8d1ff;
-    font-size: 11.5px;
-    letter-spacing: 0.9px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .callout p, .callout ul {
-    margin-bottom: 0;
-    font-size: 13.5px;
-    color: #c2d2e6;
-  }
-
-  .callout.config {
-    border-color: var(--amber-border);
-    border-left-color: var(--amber);
-    background: var(--amber-bg);
-  }
-
-  .callout.config strong { color: #fde047; }
-  .callout.config p, .callout.config li { color: #e5dec3; }
-
-  .callout.warning {
-    border-color: var(--red-border);
-    border-left-color: var(--red);
-    background: var(--red-bg);
-  }
-
-  .callout.warning strong { color: #fca5a5; }
-  .callout.warning p, .callout.warning li { color: #e6c8c8; }
-
-  /* Structured Section Cards & Lists */
-  .section-box {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 22px 24px;
-    border-radius: 8px;
-    margin: 18px 0;
-  }
-
-  .section-box h3 {
-    margin: 0 0 12px;
-    color: #f0f5fc;
-    font-size: 16px;
-  }
-
-  .section-box p:last-child,
-  .section-box ul:last-child,
-  .section-box ol:last-child {
-    margin-bottom: 0;
-  }
-
-  ul.clean-list, ol.step-list {
-    margin: 10px 0 14px;
-    padding-left: 22px;
-    color: var(--text-body);
-  }
-
-  ul.clean-list li, ol.step-list li {
-    margin-bottom: 9px;
-    line-height: 1.7;
-  }
-
-  ul.clean-list li strong, ol.step-list li strong {
-    color: #edf3fa;
-  }
-
-  .example-box {
-    background: #0e141e;
-    border: 1px dashed var(--border-light);
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin: 14px 0 4px;
-    font-size: 13px;
-    color: #b4c2d4;
-  }
-
-  .example-box span.tag {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--accent-bright);
-    margin-bottom: 4px;
-  }
-
-  /* Two-Column Authority Comparison Grid */
-  .split-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin: 18px 0;
-  }
-
-  .split-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px 20px;
-  }
-
-  .split-card h4 {
-    margin: 0 0 10px;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--accent-bright);
-  }
-
-  .split-card.escalation h4 { color: #fde047; }
-
-  /* Home Chapter Cards */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-top: 22px;
-  }
-
-  .card {
-    padding: 20px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: border-color 0.15s, transform 0.15s, background 0.15s;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .card:hover {
-    border-color: var(--accent);
-    background: var(--panel-hover);
-    transform: translateY(-2px);
-  }
-
-  .card .number {
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  .card h3 {
-    margin: 10px 0 6px;
-    font-size: 15.5px;
-    color: #f0f5fc;
-  }
-
-  .card p {
-    font-size: 12.5px;
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* Quick-Fill Bar & Filter Pills for Chapter 12 Templates */
-  .quickfill-panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px 20px;
-    margin: 22px 0;
-  }
-
-  .quickfill-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .quickfill-header h3 {
-    margin: 0;
-    font-size: 14px;
-    color: var(--accent-bright);
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-  }
-
-  .btn-reset {
-    background: transparent;
-    border: 1px solid var(--border-light);
-    color: var(--muted);
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 11.5px;
-    cursor: pointer;
-  }
-
-  .btn-reset:hover {
-    color: #fff;
-    border-color: var(--accent);
-  }
-
-  .quickfill-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .qf-field label {
-    display: block;
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 4px;
-    font-weight: 500;
-  }
-
-  .qf-field input {
-    width: 100%;
-    padding: 7px 10px;
-    background: #0c111a;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    color: var(--text);
-    font-size: 12.5px;
-    outline: none;
-  }
-
-  .qf-field input:focus { border-color: var(--accent); }
-
-  .pill-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 0 26px;
-  }
-
-  .pill {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text-body);
-    padding: 7px 13px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .pill:hover {
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .pill.active {
-    background: var(--accent-bg);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 600;
-  }
-
-  /* Template Blocks */
-  .template {
-    background: #0a1018;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin: 18px 0 26px;
-    overflow: hidden;
-  }
-
-  .template-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 11px 16px;
-    background: #141d29;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .template-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .template-title {
-    color: #dbeafe;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
-
-  .template-cat {
-    color: var(--muted);
-    font-size: 11px;
-  }
-
-  .copy {
-    background: #1f3b5c;
-    color: #fff;
-    border: 1px solid #355b85;
-    padding: 6px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 11.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background 0.15s, border-color 0.15s;
-  }
-
-  .copy:hover { background: #2c517c; }
-
-  .copy.copied {
-    background: #14532d;
-    border-color: #22c55e;
-    color: #bbf7d0;
-  }
-
-  .template pre {
-    padding: 18px;
-    margin: 0;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    color: #cdd8e6;
-    font-family: 'JetBrains Mono', Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.75;
-  }
-
-  /* Search Results View */
-  .search-result-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-  }
-
-  .search-result-card:hover {
-    border-color: var(--accent);
-    background: var(--panel-hover);
-  }
-
-  .search-badge {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-    color: var(--accent-bright);
-    background: rgba(85, 153, 232, 0.14);
-    padding: 3px 8px;
-    border-radius: 4px;
-    margin-bottom: 6px;
-  }
-
-  .search-result-card h3 {
-    margin: 4px 0 6px;
-    font-size: 15px;
-  }
-
-  .search-result-card p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  mark {
-    background: rgba(234, 179, 8, 0.28);
-    color: #fef08a;
-    padding: 0 3px;
-    border-radius: 3px;
-  }
-
-  /* Bottom Chapter Pager */
-  .pager {
-    display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-  }
-
-  .pager button {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 12px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    text-align: left;
-    min-width: 180px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-
-  .pager button:hover {
-    border-color: var(--accent);
-    background: var(--panel-hover);
-  }
-
-  .pager button.next { text-align: right; margin-left: auto; }
-  .pager small { display: block; color: var(--muted); font-size: 10.5px; margin-bottom: 3px; }
-  .pager span { font-size: 13px; font-weight: 600; color: #eef4fc; }
-
-  .footer {
-    margin-top: 42px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    color: #657387;
-    font-size: 11px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  /* Responsive */
-  @media (max-width: 960px) {
-    .quickfill-grid { grid-template-columns: repeat(2, 1fr); }
-    .search { width: 200px; }
-    .search:focus { width: 230px; }
-  }
-
-  @media (max-width: 820px) {
-    .sidebar {
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-    }
-    .sidebar.open { transform: translateX(0); }
-    .main { margin-left: 0; width: 100%; }
-    .topbar { padding: 10px 16px; }
-    .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-    .topbar-label, .btn-print { display: none; }
-    .search { width: 175px; }
-    .search:focus { width: 205px; }
-    .content { padding: 32px 20px 70px; }
-    h1 { font-size: 26px; }
-    .grid, .split-grid, .quickfill-grid { grid-template-columns: 1fr; }
-    .pager { flex-direction: column; }
-    .pager button { width: 100%; }
-  }
-
-  /* Print Styles */
-  @media print {
-    body { background: #fff; color: #111; }
-    .sidebar, .topbar, .pager, .quickfill-panel, .pill-bar, .copy, .backdrop { display: none !important; }
-    .main { margin: 0; width: 100%; }
-    .content { max-width: 100%; padding: 0; }
-    h1, h2, h3 { color: #000; }
-    p, li { color: #222; }
-    .section-box, .callout, .template { background: #fff; border: 1px solid #ccc; color: #111; break-inside: avoid; }
-    .template pre { color: #111; }
-  }
+:root {
+  --bg: #0b0f17;
+  --sidebar: #0f1520;
+  --panel: #141c28;
+  --panel-alt: #182231;
+  --border: #253142;
+  --text: #e7edf5;
+  --text-soft: #b2becd;
+  --muted: #8291a5;
+  --accent: #5599e8;
+  --accent-hover: #6aa8f2;
+  --accent-bg: #18304b;
+  --warn-border: #b45309;
+  --warn-bg: #1f170f;
+  --warn-text: #fbbf24;
+  --config-border: #0e7490;
+  --config-bg: #0e1e26;
+  --config-text: #38bdf8;
+  --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+button, input, select { font: inherit; }
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 285px;
+  flex-shrink: 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 22px 14px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  padding: 4px 10px 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.brand small {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  display: block;
+}
+.brand h2 { font-size: 17px; margin: 7px 0 3px; color: #fff; }
+.brand p { color: var(--muted); font-size: 11px; margin: 0; }
+.nav-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  padding: 10px 10px 6px;
+}
+.nav { flex: 1; }
+.nav button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 2px 0;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav button:hover, .nav button.active {
+  background: var(--accent-bg);
+  color: #fff;
+}
+.nav button.active {
+  border-left: 3px solid var(--accent);
+  padding-left: 7px;
+  font-weight: 600;
+}
+.nav-num {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  min-width: 20px;
+}
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding: 14px 10px 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-soft);
+}
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.sync-dot.live { background: var(--ok); }
+.sync-dot.fallback { background: #f59e0b; }
+
+/* Main area */
+.main {
+  margin-left: 285px;
+  width: calc(100% - 285px);
+  min-height: 100vh;
+}
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 36px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 15, 23, 0.94);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.topbar-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.search-wrap { position: relative; }
+.search {
+  width: 270px;
+  padding: 8px 30px 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: #fff;
+  border-radius: 6px;
+  outline: none;
+  font-size: 12px;
+}
+.search:focus { border-color: var(--accent); }
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  display: none;
+  font-size: 14px;
+}
+.version {
+  color: #81b9fa;
+  background: #172c43;
+  border: 1px solid #294969;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.content {
+  max-width: 980px;
+  margin: auto;
+  padding: 48px 48px 96px;
+}
+.breadcrumb {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  margin-bottom: 18px;
+}
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+h1 { font-size: 32px; letter-spacing: -0.6px; margin: 0 0 14px; color: #fff; }
+h2 { font-size: 21px; margin: 38px 0 12px; color: #fff; }
+h3 { font-size: 16px; margin: 0 0 10px; color: #fff; }
+p { color: var(--text-soft); line-height: 1.78; margin: 0 0 14px; }
+.intro { font-size: 15px; max-width: 760px; color: #c3cedc; }
+.rule { height: 1px; background: var(--border); margin: 28px 0; }
+
+/* Notices & Callouts */
+.notice {
+  padding: 16px 18px;
+  border: 1px solid #294969;
+  border-left: 3px solid var(--accent);
+  background: #111d2a;
+  border-radius: 6px;
+  margin: 20px 0;
+}
+.notice strong {
+  display: block;
+  color: #a8d1ff;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.notice p { margin: 0; font-size: 13px; }
+
+.notice.warning {
+  border-color: rgba(180, 83, 9, 0.5);
+  border-left-color: var(--warn-text);
+  background: var(--warn-bg);
+}
+.notice.warning strong { color: var(--warn-text); }
+
+.notice.config {
+  border-color: rgba(14, 116, 144, 0.55);
+  border-left-color: var(--config-text);
+  background: var(--config-bg);
+}
+.notice.config strong { color: var(--config-text); }
+
+/* Overview Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+.card {
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card .number { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+.card h3 { margin: 8px 0 6px; font-size: 15px; }
+.card p { font-size: 12px; margin: 0; color: var(--muted); }
+
+/* Chapter Sections */
+.section-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+  border-radius: 7px;
+  margin: 18px 0;
+}
+.section-box p:last-child { margin-bottom: 0; }
+.step-list {
+  margin: 14px 0 4px;
+  padding-left: 20px;
+  color: var(--text-soft);
+}
+.step-list li {
+  margin-bottom: 8px;
+  line-height: 1.68;
+}
+.step-list li::marker { color: var(--accent); font-weight: 700; }
+
+/* Templates & Quick-Fill */
+.quickfill-bar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 16px 18px;
+  margin: 20px 0 24px;
+}
+.quickfill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.quickfill-head strong {
+  font-size: 12px;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.quickfill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.quickfill-grid input {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+}
+.quickfill-grid input:focus { border-color: var(--accent); outline: none; }
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+.pill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pill:hover, .pill.active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: #fff;
+}
+.template {
+  background: #0a1018;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+.template-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.template-meta { display: flex; flex-direction: column; gap: 3px; }
+.template-cat {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.template-title { font-size: 14px; font-weight: 600; color: #fff; }
+.template-use {
+  padding: 10px 16px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.copy {
+  background: #1f3a58;
+  color: #fff;
+  border: 1px solid #35587c;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.copy:hover { background: #2c5078; }
+.copy.copied { background: #166534; border-color: #22c55e; }
+.template pre {
+  padding: 14px 16px 18px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #cbd5e1;
+  font: 12.5px/1.75 Consolas, "Courier New", monospace;
+}
+
+/* Chapter Footer Nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 42px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.nav-step-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.nav-step-btn:hover { border-color: var(--accent); color: #fff; }
+
+.footer {
+  margin-top: 60px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: #657387;
+  font-size: 11px;
+}
+
+/* Mobile */
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 18;
+}
+.backdrop.open { display: block; }
+
+@media (max-width: 860px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; width: 100%; }
+  .topbar { padding: 0 16px; }
+  .menu-btn { display: block; }
+  .topbar-label { display: none; }
+  .search { width: 175px; }
+  .content { padding: 32px 20px 72px; }
+  h1 { font-size: 25px; }
+  .grid { grid-template-columns: 1fr; }
+  .quickfill-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
+<div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
 <div class="layout">
-  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
-
-  <aside class="sidebar" id="sidebar" aria-label="Handbook Navigation">
-    <div class="brand">
-      <small>Orlando Police Department</small>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" onclick="goHome()">
+      <small>ORLANDO POLICE DEPARTMENT</small>
       <h2>Internal Affairs</h2>
       <p>Investigations &amp; Operations</p>
     </div>
-
-    <div class="nav-label">Handbook Navigation</div>
+    <div class="nav-label">HANDBOOK NAVIGATION</div>
     <nav class="nav" id="navigation"></nav>
-
     <div class="sidebar-footer">
       INTERNAL AFFAIRS DIVISION<br>
       Official Department Reference<br>
-      Version 3.0
+      <div class="sync-badge" id="syncBadge">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">Connecting to Sheet...</span>
+      </div>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="menu-btn" type="button" onclick="toggleMenu()" aria-label="Toggle Navigation">☰</button>
-        <span class="topbar-label" id="topbar-breadcrumb">INTERNAL AFFAIRS / HANDBOOK</span>
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu">&#9776;</button>
+        <span class="topbar-label" id="topbarPath">INTERNAL AFFAIRS / HANDBOOK</span>
       </div>
       <div class="topbar-right">
         <div class="search-wrap">
-          <input
-            type="search"
-            id="searchInput"
-            class="search"
-            placeholder="Search policies, steps, templates..."
-            aria-label="Search handbook"
-          >
-          <button type="button" id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="Clear search">×</button>
+          <input class="search" id="searchInput" type="text" placeholder="Search policies, steps, templates..." oninput="handleSearch(this.value)">
+          <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Clear search">&times;</button>
         </div>
-        <button type="button" class="btn-print" onclick="window.print()">Print</button>
         <span class="version">VERSION 3.0</span>
       </div>
     </header>
-
     <div class="content" id="content"></div>
   </main>
 </div>
 
 <script>
 // ============================================================================
-// 1. HANDBOOK CHAPTER DATA (12 COMPLETE PROCEDURAL CHAPTERS)
+// GOOGLE SHEETS LIVE CONFIGURATION
 // ============================================================================
-const CHAPTERS = [
+const CHAPTERS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTodVb6Jz07NCJ0cvbic5KTkKIFuKcCVKsPiZRHvgNQwXZf5le4rdj6hSWKNspUQrgc5viJfTR86TYe/pub?gid=0&single=true&output=csv";
+const TEMPLATES_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTodVb6Jz07NCJ0cvbic5KTkKIFuKcCVKsPiZRHvgNQwXZf5le4rdj6hSWKNspUQrgc5viJfTR86TYe/pub?gid=2045012554&single=true&output=csv";
+
+// ============================================================================
+// BUILT-IN FALLBACK DATA (Used automatically if Sheet tabs have 0 data rows)
+// ============================================================================
+const FALLBACK_CHAPTERS = [
   {
-    id: 1,
-    slug: "chapter-1",
+    num: 1,
     title: "Introduction, Purpose & Authority",
-    subtitle: "Mission of the Internal Affairs Division, core investigative standards, and scope of authority.",
-    overview: "The Internal Affairs Division (IA) exists to protect the integrity, accountability, and public trust of the Orlando Police Department (OPD). Every member of Internal Affairs is responsible for conducting objective, fact-driven inquiries into alleged misconduct while safeguarding the procedural rights of all department personnel.",
-    callouts: [
-      {
-        type: "config",
-        title: "Command Staff Configuration Required",
-        body: "Specific OPD General Orders, Charter references, and exact jurisdictional dollar/severity thresholds must be configured and inserted by OPD Command Staff prior to binding enforcement."
-      }
-    ],
+    subtitle: "Mission, mandate, and boundaries of Internal Affairs authority",
     sections: [
       {
-        title: "1.1 Mission & Core Principles",
-        paragraphs: [
-          "Internal Affairs serves as an impartial fact-finding body. IA investigators do not act as advocates for complainants nor as defense representatives for accused personnel. Every case must adhere to four non-negotiable standards:"
-        ],
-        bullets: [
-          "<strong>Impartiality:</strong> Approach every complaint with zero preconceptions. Give equal weight to exculpatory evidence (evidence clearing the officer) and inculpatory evidence (evidence supporting the allegation).",
-          "<strong>Evidence-Based Findings:</strong> Conclusions must rely strictly on verifiable facts—body-worn camera footage, dispatch logs, written reports, and corroborated statements—never rumors or personal bias.",
-          "<strong>Procedural Fairness:</strong> Accused personnel must receive clear notice of allegations and a fair opportunity to respond before any finding is finalized.",
-          "<strong>Strict Confidentiality:</strong> All active complaints, statements, and investigative files remain restricted to authorized IA personnel and designated Command Staff."
+        title: "1.1 Purpose and Mission",
+        content: "The Internal Affairs (IA) Division protects the integrity of the Orlando Police Department (OPD) and maintains public trust by conducting objective, thorough, and impartial administrative investigations into alleged officer misconduct.",
+        steps: [
+          "Receive and log every complaint fairly without bias toward the complainant or the accused officer.",
+          "Gather and preserve objective evidence before forming any investigative conclusion.",
+          "Document every investigative action in the official case file so findings can withstand Command Staff review."
         ]
       },
       {
-        title: "1.2 Scope of Authority: Independent vs. Approval-Required Actions",
-        paragraphs: [
-          "IA personnel operate under delegated authority from the Chief of Police and IA Command. Investigators must strictly observe the boundary between routine investigative actions and formal administrative decisions."
+        title: "1.2 Independent Actions vs. Command Staff Approval",
+        content: "IA investigators have direct authority to gather facts, but formal disciplinary outcomes require Command Staff authorization.",
+        steps: [
+          "Independent IA Actions: Acknowledge complaints, assign case numbers, request statements, collect logs/bodycam/dashcam records, conduct interviews, and schedule IA ride-alongs.",
+          "Command Staff Approval Required: Placing an officer on administrative leave, issuing suspensions, demotions, or terminations, and closing high-severity investigations."
         ],
-        split: {
-          leftTitle: "Independent IA Investigator Actions",
-          leftItems: [
-            "Receive, log, and assign tracking numbers to incoming complaints.",
-            "Acknowledge receipt of complaints and request clarifying details.",
-            "Collect and review existing department records (BWC, CAD logs, incident reports).",
-            "Conduct neutral IA ride-alongs and routine patrol observations.",
-            "Issue investigation notices and request written statements or interviews.",
-            "Draft investigative summaries and recommended findings."
-          ],
-          rightTitle: "Supervisor / Command Staff Approval Required",
-          rightItems: [
-            "Dismissing or administratively closing a formal complaint without full investigation.",
-            "Placing an officer on Administrative Leave or temporary reassignment.",
-            "Extending an investigation beyond standard department timelines.",
-            "Finalizing case dispositions (Sustained, Not Sustained, Exonerated, Unfounded).",
-            "Issuing formal discipline (Written Warnings, Suspensions, Demotions, Termination).",
-            "Releasing any IA record or summary outside the division."
-          ]
-        }
-      },
-      {
-        title: "1.3 How to Use This Handbook",
-        paragraphs: [
-          "New and current IA members should follow Chapters 04 through 08 in sequential order when handling a case from intake to closure. Chapter 12 contains standardized communication templates designed to keep all notifications consistent, courteous, and legally defensible."
-        ]
+        calloutType: "config",
+        calloutText: "COMMAND STAFF CONFIGURATION: Exact rank thresholds for unilateral IA action versus Chief/Command Staff sign-off must be defined by OPD Command Staff."
       }
     ]
   },
   {
-    id: 2,
-    slug: "chapter-2",
+    num: 2,
     title: "IA Structure, Ranks & Responsibilities",
-    subtitle: "Division chain of command, role expectations, and conflict-of-interest recusal rules.",
-    overview: "Clear chain-of-command accountability ensures that investigations remain supervised, timely, and free from personal conflicts. Every IA member must understand their assigned role and escalate matters outside their authority promptly.",
-    callouts: [
-      {
-        type: "config",
-        title: "Command Staff Configuration Required",
-        body: "Exact OPD rank titles mapped to each IA position (e.g., Lieutenant, Captain, Deputy Chief) and minimum time-in-grade prerequisites must be configured by OPD Command Staff."
-      }
-    ],
+    subtitle: "Internal roles, chain of command, and recusal requirements",
     sections: [
       {
-        title: "2.1 Division Roles & Duties",
-        bullets: [
-          "<strong>IA Commander / Command Staff Liaison:</strong> Oversees overall division operations, approves major case actions (administrative leave, formal discipline, case closures), coordinates with the Chief of Police, and manages external inquiries.",
-          "<strong>IA Supervisor:</strong> Assigns incoming cases to investigators, reviews investigative plans, audits case files for completeness, approves interview questions for complex cases, and signs off on investigative reports prior to Command review.",
-          "<strong>IA Investigator / Detective:</strong> Executes day-to-day investigative tasks including evidence gathering, ride-alongs, interviews, timeline logging, and drafting objective final reports.",
-          "<strong>Probationary / Trainee IA Investigator:</strong> Assists assigned lead investigators with evidence indexing and note-taking. May not conduct solo interviews or issue formal notices without IA Supervisor co-sign."
-        ]
+        title: "2.1 Division Roles",
+        content: "Every IA member is responsible for maintaining strict neutrality, meeting case deadlines, and keeping accurate records.",
+        steps: [
+          "IA Investigator: Conducts intake, interviews witnesses and accused officers, collects evidence, and drafts the investigative summary.",
+          "IA Supervisor / Lieutenant: Reviews case files for completeness, approves investigative extensions, and forwards completed findings to Command Staff.",
+          "IA Commander / Command Staff: Reviews sustained findings, determines final disciplinary sanctions, and authorizes administrative leave."
+        ],
+        calloutType: "config",
+        calloutText: "COMMAND STAFF CONFIGURATION: Specific OPD rank titles assigned to IA Investigator, IA Supervisor, and IA Commander roles must be configured by OPD Command Staff."
       },
       {
-        title: "2.2 Conflict of Interest & Mandatory Recusal",
-        paragraphs: [
-          "An IA member must immediately notify the IA Supervisor and recuse themselves from any case where their impartiality could reasonably be questioned."
+        title: "2.2 Mandatory Conflict of Interest Recusal",
+        content: "An IA investigator must never investigate an incident in which they were personally involved, witnessed directly, or share a close personal relationship with any involved party.",
+        steps: [
+          "Notify the IA Supervisor immediately upon discovering a potential conflict of interest.",
+          "Document the recusal in the case log and transfer all collected materials to the newly assigned investigator."
         ],
-        bullets: [
-          "<strong>Direct Involvement:</strong> The investigator witnessed, participated in, or approved the underlying incident.",
-          "<strong>Personal Relationship:</strong> The investigator has a close personal friendship, family tie, or ongoing personal dispute with the complainant, witness, or subject officer.",
-          "<strong>Direct Chain Conflict:</strong> The subject officer currently serves as the investigator's direct supervisor outside IA duties."
-        ],
-        example: "Example: If Investigator Davis is assigned a complaint involving an officer from their former squad with whom they regularly socialize off-duty, Investigator Davis must notify the IA Supervisor before reviewing the file so the case can be reassigned."
+        calloutType: "warning",
+        calloutText: "MANDATORY REQUIREMENT: Investigating a case with an undisclosed conflict of interest invalidates the investigation and subjects the investigator to disciplinary review."
       }
     ]
   },
   {
-    id: 3,
-    slug: "chapter-3",
+    num: 3,
     title: "Standards, Rules & Jurisdiction",
-    subtitle: "What IA investigates, burden of proof, anti-retaliation rules, and supervisory referrals.",
-    overview: "Not every workplace disagreement or minor mistake requires a formal Internal Affairs investigation. Establishing jurisdiction early prevents division backlogs and ensures minor coaching issues are handled at the squad level.",
+    subtitle: "What IA investigates, burden of proof, and officer cooperation",
     sections: [
       {
-        title: "3.1 Matters Within IA Jurisdiction",
-        bullets: [
-          "<strong>Allegations of Misconduct or Policy Violations:</strong> Intentional or reckless violations of OPD General Orders, rules of conduct, or standard operating procedures.",
-          "<strong>Use of Force Concerns:</strong> Any allegation of excessive, unnecessary, or unreported force.",
-          "<strong>Abuse of Authority & Corruption:</strong> Unlawful searches/detentions, falsifying reports, bribery, selective enforcement, or misuse of department credentials/systems.",
-          "<strong>Conduct Unbecoming:</strong> Harassment, discrimination, public intoxication, dishonesty during official duties, or behavior bringing discredit to OPD.",
-          "<strong>Command-Directed Inquiries:</strong> Any sensitive incident referred directly by OPD Command Staff."
+        title: "3.1 Investigative Jurisdiction",
+        content: "Internal Affairs investigates alleged violations of OPD Standard Operating Procedures (SOPs), departmental rules, unlawful conduct, abuse of authority, and neglect of duty.",
+        steps: [
+          "Verify whether the accused individual was an active OPD member at the time of the incident.",
+          "Determine whether the allegation involves a policy violation (IA jurisdiction) or a minor tactical coaching issue (Supervisor referral).",
+          "If criminal conduct is suspected, notify Command Staff immediately before compelling any administrative statement."
         ]
       },
       {
-        title: "3.2 Matters Referred to Division / Patrol Supervisors",
-        paragraphs: [
-          "With IA Supervisor approval, minor operational issues that do not involve corruption, force, or severe misconduct should be routed to the officer's immediate supervisor for documented coaching:"
+        title: "3.2 Standard of Proof",
+        content: "Administrative IA investigations use the Preponderance of the Evidence standard—meaning the evidence shows it is more likely than not (greater than 50%) that the alleged violation occurred."
+      },
+      {
+        title: "3.3 Officer Refusal to Cooperate",
+        content: "Sworn personnel are required to cooperate truthfully with official IA inquiries and submit requested statements within the assigned deadline.",
+        steps: [
+          "Confirm the officer received the written notice or statement request and verify the deadline has passed.",
+          "Send one documented reminder giving a clear final deadline.",
+          "If the officer still refuses or fails to respond, document the non-cooperation and notify the IA Supervisor to add a separate Insubordination / Failure to Cooperate charge."
         ],
-        bullets: [
-          "Minor uniform or appearance infractions.",
-          "Isolated tardiness or routine scheduling misunderstandings.",
-          "Tactical feedback or minor report formatting errors where no dishonesty occurred.",
-          "Disagreements over lawful citation issuance where no misconduct is alleged (complainants should be directed to traffic court remedies)."
-        ]
-      },
-      {
-        title: "3.3 Burden of Proof & Anti-Retaliation Mandate",
-        bullets: [
-          "<strong>Preponderance of the Evidence:</strong> Administrative IA investigations use the 'preponderance of the evidence' standard—meaning it is more likely than not (greater than 50% weight of credible evidence) that the alleged violation occurred.",
-          "<strong>Zero Tolerance for Retaliation:</strong> Retaliating against, intimidating, or treating any person unfavorably because they filed a complaint or cooperated with IA is a severe independent violation and will trigger immediate IA investigation."
-        ]
+        calloutType: "warning",
+        calloutText: "WARNING: Never threaten or coerce an officer during an inquiry. Document the refusal factually and escalate through the chain of command."
       }
     ]
   },
   {
-    id: 4,
-    slug: "chapter-4",
+    num: 4,
     title: "Complaint Management",
-    subtitle: "Step-by-step intake, logging, screening, acknowledgment, and classification of complaints.",
-    overview: "Every complaint—whether submitted by a member of the public, an anonymous source, or an OPD employee—must be received courteously and processed through a standardized six-step intake workflow.",
+    subtitle: "Step-by-step intake, triage, and initial notifications",
     sections: [
       {
-        title: "4.1 Step-by-Step Complaint Intake Workflow",
+        title: "4.1 Six-Step Complaint Intake Procedure",
+        content: "Every complaint—whether submitted by a civilian, another officer, or a supervisor—must follow a consistent intake workflow.",
         steps: [
-          "<strong>Step 1 — Receive & Record Initial Details:</strong> Capture the complainant's name and contact information (unless anonymous), date/time/location of the incident, involved officer name(s) or badge/vehicle identifiers, witness names, and a factual summary of what occurred.",
-          "<strong>Step 2 — Log & Assign Case Number:</strong> Create an entry in the IA Case Log immediately and generate a unique tracking identifier (format configured by Command Staff, e.g., <code>IA-YYYY-###</code>).",
-          "<strong>Step 3 — Send Initial Response / Acknowledgment:</strong> Within 24 to 48 hours of receipt, send the complainant a formal acknowledgment (use Template 01 or Template 02) confirming their submission has been logged.",
-          "<strong>Step 4 — Request Missing Information (If Needed):</strong> If critical details are missing (such as date, location, or specific conduct alleged), send Template 03 requesting clarification within a clear response window.",
-          "<strong>Step 5 — Preliminary Screening & Jurisdiction Review:</strong> Verify whether the alleged facts, if true, would constitute an OPD policy violation within IA jurisdiction.",
-          "<strong>Step 6 — Classification Decision:</strong> Submit screening notes to the IA Supervisor to classify the intake as: (a) <em>Open Formal Investigation</em>, (b) <em>Supervisory Referral</em>, or (c) <em>Administrative Closure</em> (if demonstrably false on its face or outside jurisdiction)."
+          "Step 1 — Log the Submission: Assign a unique Case Number and record the date, time, complainant details, and accused officer(s).",
+          "Step 2 — Send Initial Acknowledgment: Reply to the complainant using the Complaint Acknowledgment template so they know their report was received.",
+          "Step 3 — Screen for Completeness: Check if the report includes who, what, when, where, and any supporting evidence. If details are missing, send the Request for Additional Information template.",
+          "Step 4 — Triage Severity: Classify the complaint as an Administrative Inquiry, Formal IA Investigation, or Supervisor Referral.",
+          "Step 5 — Open Formal Case: If opening an investigation, send the Officer Investigation Notice to the reported officer unless doing so would compromise active evidence preservation.",
+          "Step 6 — Update Case Tracker: Record all timestamps and notifications in the IA log."
         ],
-        example: "Example: A citizen submits a complaint stating an officer was rude during a traffic stop at 14:30 on Main St. The IA investigator logs Case IA-2026-014, sends Template 02 within 24 hours, pulls the BWC clip for preliminary check, and presents the intake to the IA Supervisor for classification."
-      },
-      {
-        title: "4.2 Handling Anonymous Complaints",
-        paragraphs: [
-          "Anonymous complaints must never be discarded solely because the sender withheld their identity. Investigators should evaluate whether independent corroborating evidence (such as CAD logs, BWC footage, or witness records) exists to verify the allegation objectively."
-        ]
+        calloutType: "config",
+        calloutText: "COMMAND STAFF CONFIGURATION: Maximum response windows (e.g., 24 or 48 hours for initial acknowledgment) must be set by OPD Command Staff."
       }
     ]
   },
   {
-    id: 5,
-    slug: "chapter-5",
+    num: 5,
     title: "Investigation Procedures",
-    subtitle: "Opening cases, officer notifications, conducting IA ride-alongs, and handling non-cooperation.",
-    overview: "Once an intake is approved for formal investigation, the assigned investigator manages the case systematically from initial notification through evidence verification and investigative interviews.",
-    callouts: [
-      {
-        type: "warning",
-        title: "Mandatory Officer Notification Rule",
-        body: "Unless covert integrity monitoring is explicitly authorized in writing by Command Staff (e.g., active corruption inquiry), the subject officer must be formally notified when an investigation is opened against them."
-      }
-    ],
+    subtitle: "Conducting investigations and executing IA ride-alongs",
     sections: [
       {
-        title: "5.1 Opening & Planning the Investigation",
+        title: "5.1 Standard Investigation Workflow",
+        content: "Once a case is opened, follow a structured sequence so no evidence or witness is overlooked.",
         steps: [
-          "<strong>Create the Digital Case File:</strong> Establish dedicated subfolders for Intake, Notices, Evidence, Statements/Interviews, and Final Report.",
-          "<strong>Identify Specific Allegations:</strong> List each alleged policy violation clearly and separately so findings can be reached on each individual allegation.",
-          "<strong>Secure Perishable Evidence First:</strong> Export BWC videos, dashcam clips, CAD logs, and radio traffic before automated retention cycles overwrite them.",
-          "<strong>Notify the Subject Officer:</strong> Send Template 04 (Message Informing an Officer That an Investigation Has Been Opened) and log the exact timestamp of delivery."
+          "Review the initial complaint and list every specific policy allegation separately.",
+          "Collect objective digital evidence first (dispatch logs, CAD records, body-worn camera footage, chat/radio logs) before interviewing the accused officer.",
+          "Interview independent civilian or officer witnesses.",
+          "Request a written statement from the accused officer or schedule a formal IA interview.",
+          "Compare all statements against objective evidence to resolve contradictions."
         ]
       },
       {
-        title: "5.2 Conducting Proactive & Investigative IA Ride-Alongs",
-        paragraphs: [
-          "IA Ride-Alongs are used both for routine proactive standards checks and for observing patrol operations following performance or procedural concerns. Investigators must follow a strict three-phase protocol:"
-        ],
+        title: "5.2 Conducting an IA Ride-Along",
+        content: "An IA ride-along is used to observe field conduct, verify compliance with patrol SOPs, or follow up on performance concerns in real time.",
         steps: [
-          "<strong>Phase 1 — Pre-Ride-Along Briefing:</strong> Contact the officer (and notify their shift supervisor) using Templates 07 and 08. Clearly explain whether the ride-along is a routine division audit or a follow-up observation, and emphasize that the IA member is present strictly as a neutral observer.",
-          "<strong>Phase 2 — During the Ride-Along:</strong> Do not interfere with lawful police tactics, radio communications, or scene command unless an imminent safety hazard or egregious violation of law is occurring. Take objective, timestamped notes of officer demeanor, communication, policy compliance, and decision-making.",
-          "<strong>Phase 3 — Post-Ride-Along Debrief & Log:</strong> Provide balanced, constructive verbal feedback where appropriate, send Template 09 (Follow-Up After a Ride-Along), and file a signed Ride-Along Observation Summary in the division log or active case file."
-        ]
-      },
-      {
-        title: "5.3 Handling Non-Cooperation or Refusal to Comply",
-        paragraphs: [
-          "All OPD personnel are required to cooperate truthfully with official Internal Affairs inquiries. If an officer refuses to provide a requested statement, fails to appear for a scheduled interview, or withholds requested department evidence:"
-        ],
-        steps: [
-          "<strong>Remain Calm & Document Everything:</strong> Do not argue or threaten the officer. Record the exact date, time, directive given, and the officer's verbatim response.",
-          "<strong>Re-Issue Clear Written Directive:</strong> Confirm in writing that cooperation is mandatory under department standards and provide a final reasonable deadline.",
-          "<strong>Escalate to IA Supervisor & Command Staff:</strong> If non-compliance persists, immediately notify the IA Supervisor and send Template 22 to Command Staff requesting a formal administrative order or secondary charge of Insubordination / Failure to Cooperate."
+          "Pre-Ride-Along: Send the Introduction Before IA Ride-Along template and explain the purpose using the Explanation of IA Ride-Along template.",
+          "During the Ride-Along: Remain professional, observe radio etiquette, traffic stops, use-of-force decisions, and civilian interactions without interfering in active calls unless safety requires it.",
+          "Post-Ride-Along: Complete an objective observation log and send the Follow-Up After Ride-Along template summarizing key takeaways."
         ]
       }
     ]
   },
   {
-    id: 6,
-    slug: "chapter-6",
+    num: 6,
     title: "Evidence Collection & Management",
-    subtitle: "Gathering, preserving, verifying, and weighing physical and digital evidence.",
-    overview: "Strong investigations depend on reliable, unedited evidence. Investigators must collect all available records early, preserve their integrity, and document exactly how and when each item was obtained.",
+    subtitle: "Gathering, verifying, and preserving investigative records",
     sections: [
       {
-        title: "6.1 Standard Sources of Evidence",
-        bullets: [
-          "<strong>Video & Audio Recordings:</strong> Body-worn camera (BWC) footage, in-car dashcam video, station CCTV, and recorded dispatch/911 audio.",
-          "<strong>CAD & Dispatch Records:</strong> Call-for-service timestamps, unit dispatch logs, arrival/clearance times, and MDT messages.",
-          "<strong>Official Reports & Logs:</strong> Incident reports, arrest affidavits, use-of-force forms, citation copies, and shift rosters.",
-          "<strong>Digital & Communication Records:</strong> Official department emails, direct messages, screenshots, and social media posts (must capture full screen context, sender handle, and timestamps).",
-          "<strong>Third-Party & Witness Materials:</strong> Civilian cell phone videos, business surveillance footage, and medical/property damage photos."
-        ]
-      },
-      {
-        title: "6.2 Preservation & Chain-of-Custody Standards",
+        title: "6.1 Evidence Collection Standards",
+        content: "All physical, digital, and testimonial evidence must be preserved in its original state without alteration.",
         steps: [
-          "<strong>Never Alter Originals:</strong> Store original video files, screenshots, and logs in a read-only master evidence folder. If clips or highlights are created for reports, label them clearly as <em>Working Copies</em>.",
-          "<strong>Standardized Naming Convention:</strong> Name every file consistently: <code>[CaseNumber]_[ItemNumber]_[Type]_[YYYY-MM-DD]</code> (e.g., <code>IA-2026-014_EV01_BWC-OfficerSmith_2026-05-12.mp4</code>).",
-          "<strong>Maintain an Evidence Index:</strong> Log each item's source, date collected, collecting investigator, and brief description in the case file.",
-          "<strong>Request Missing Evidence Formally:</strong> Use Template 11 (Evidence Request) whenever requesting footage or records from another unit, supervisor, or complainant."
-        ]
-      },
-      {
-        title: "6.3 Evaluating Conflicting Evidence",
-        paragraphs: [
-          "When witness accounts contradict one another or differ from an officer's report, investigators should test each account against objective anchors: BWC timestamps, physical positioning, lighting/visibility conditions, and prior consistent statements. Never discard a witness account without documenting why it was found less credible."
-        ]
+          "Request video clips, screenshots, dispatch logs, and incident reports using the Evidence Request template.",
+          "Verify timestamps, usernames/badge numbers, and unedited file integrity on all submitted media.",
+          "Label every file with the Case Number, date collected, source, and collecting investigator."
+        ],
+        calloutType: "warning",
+        calloutText: "INTEGRITY RULE: Never crop, trim, or edit original evidence files. Keep a master copy untouched and work only from duplicates."
       }
     ]
   },
   {
-    id: 7,
-    slug: "chapter-7",
+    num: 7,
     title: "Interviews & Communication",
-    subtitle: "Preparing questions, conducting interviews, and communicating with officers and supervisors.",
-    overview: "Written statements and live interviews allow complainants, witnesses, and subject officers to provide full context. Professional, structured questioning prevents misunderstandings and produces an accurate record.",
+    subtitle: "Requesting statements and conducting structured interviews",
     sections: [
       {
-        title: "7.1 Recommended Interview Sequence",
+        title: "7.1 Interview Order and Preparation",
+        content: "Always interview the complainant and witnesses before interviewing the accused officer so you can ask informed, specific questions.",
         steps: [
-          "<strong>1. Complainant Interview / Written Statement:</strong> Clarify every specific allegation, timeline detail, and witness name first.",
-          "<strong>2. Independent Witnesses:</strong> Interview civilian or uninvolved employee witnesses before memories fade or accounts are discussed.",
-          "<strong>3. Preliminary Evidence Review:</strong> Review BWC footage, CAD logs, and reports prior to interviewing the subject officer so questions are focused and factual.",
-          "<strong>4. Subject Officer Statement / Interview:</strong> Provide the officer with formal notice (Template 05 or Template 10) and allow them to give their complete narrative before asking targeted follow-up questions."
+          "Prepare a written list of questions tied directly to each allegation and piece of evidence.",
+          "Send the Interview Invitation or Statement Request template with a clear deadline.",
+          "Ask open-ended questions first ('Describe what happened from start to finish'), followed by specific clarifying questions.",
+          "Maintain a calm, neutral tone—never argue with or coach the interviewee."
         ]
       },
       {
-        title: "7.2 Conducting Professional Interviews",
-        bullets: [
-          "<strong>Prepare Questions in Advance:</strong> Draft a written question outline covering who, what, when, where, why, and applicable policy awareness.",
-          "<strong>Maintain a Neutral, Respectful Demeanor:</strong> Never use hostile interrogation tactics, sarcasm, or leading questions that put words in the interviewee's mouth.",
-          "<strong>Separate Facts from Opinions:</strong> Ask interviewees what they personally saw, heard, or did—not what they assumed someone else was thinking.",
-          "<strong>Verify & Document the Record:</strong> Record interviews (with clear notice at the start of recording) or maintain a verbatim written transcript/statement signed or confirmed by the interviewee."
-        ]
-      },
-      {
-        title: "7.3 Communicating with Supervisors & Command Staff",
-        paragraphs: [
-          "Keep communication concise, factual, and free of speculation. Use Template 21 when requesting shift assistance, BWC pulls, or scheduling coordination from a Patrol Supervisor, and Template 22 when requesting formal approvals or escalating urgent compliance matters to Command Staff."
+        title: "7.2 Communicating With Supervisors & Command Staff",
+        content: "Keep the chain of command informed at major milestones without leaking confidential details to uninvolved personnel.",
+        steps: [
+          "Use the Message to Supervisor template when requesting patrol logs, shift schedules, or witness availability.",
+          "Use the Message to Command Staff template when requesting approval for administrative leave, case extensions, or final disciplinary actions."
         ]
       }
     ]
   },
   {
-    id: 8,
-    slug: "chapter-8",
+    num: 8,
     title: "Findings & Case Closure",
-    subtitle: "The four official case dispositions, writing the final report, and closing the file.",
-    overview: "At the conclusion of every formal investigation, the investigator evaluates all collected evidence against the alleged policy violations and recommends one of four standardized findings for each allegation.",
+    subtitle: "The four official dispositions and closing documentation",
     sections: [
       {
-        title: "8.1 The Four Official IA Dispositions",
-        bullets: [
-          "<strong>SUSTAINED:</strong> The investigation disclosed sufficient credible evidence (preponderance of the evidence) to prove that the alleged act occurred and constituted a violation of department policy or rules.",
-          "<strong>NOT SUSTAINED:</strong> There is insufficient evidence either to prove or disprove the allegation (for example, conflicting statements with no independent corroborating video or records).",
-          "<strong>EXONERATED:</strong> The evidence establishes that the alleged act did occur, but the officer's actions were lawful, justified, and compliant with OPD policy.",
-          "<strong>UNFOUNDED:</strong> The investigation conclusively proved that the alleged act did not occur or that the named officer was not involved."
-        ],
-        example: "Example: A complainant alleges an officer unlawfully detained them during a felony vehicle stop. BWC and CAD records confirm the vehicle matched a stolen-car BOLO and the officer followed high-risk stop policy accurately. Disposition: EXONERATED."
-      },
-      {
-        title: "8.2 Final Investigative Report & Closure Steps",
+        title: "8.1 Official Case Dispositions",
+        content: "Every individual allegation in a case must receive one of four standardized findings based on the Preponderance of the Evidence:",
         steps: [
-          "<strong>Step 1 — Draft the Final Report:</strong> Include Case Header, Summary of Allegations, List of Evidence Reviewed, Summary of Witness & Officer Statements, Objective Analysis of Facts, and Recommended Disposition per allegation.",
-          "<strong>Step 2 — IA Supervisor Review:</strong> Submit the draft report and evidence index to the IA Supervisor for quality and completeness review.",
-          "<strong>Step 3 — Command Staff Approval:</strong> Forward the reviewed report to the IA Commander / Command Staff for final disposition sign-off.",
-          "<strong>Step 4 — Deliver Outcome Notices:</strong> Send the appropriate findings notice to the subject officer and complainant (Templates 14, 15, 16, and 20).",
-          "<strong>Step 5 — Archive & Lock Case File:</strong> Verify all documents are indexed, mark the case status as <em>Closed</em> in the IA Case Log, and restrict file write permissions."
+          "Sustained: The evidence proves it is more likely than not that the officer committed the alleged violation.",
+          "Not Sustained: There is insufficient evidence to either prove or disprove the allegation.",
+          "Exonerated: The incident occurred as reported, but the officer's actions were lawful and complied with OPD policy.",
+          "Unfounded: The evidence proves the alleged incident did not occur or the accused officer was not involved."
+        ]
+      },
+      {
+        title: "8.2 Closing a Case",
+        content: "A case is only closed after all findings are reviewed, notices are sent, and the final report is archived.",
+        steps: [
+          "Write a clear Investigative Summary listing the allegations, evidence reviewed, witness statements, and reasoning for each finding.",
+          "Submit the report to the IA Supervisor / Command Staff for sign-off.",
+          "Send the Notice of Investigation Findings (plus Sustained or Unfounded notice) to the officer, and send the Case Closure Notification to the complainant."
         ]
       }
     ]
   },
   {
-    id: 9,
-    slug: "chapter-9",
+    num: 9,
     title: "Disciplinary System",
-    subtitle: "Progressive discipline principles, aggravating/mitigating factors, and Command Staff authority.",
-    overview: "When an allegation is Sustained, corrective or disciplinary action is considered to deter future misconduct, reinforce department standards, and maintain public confidence.",
-    callouts: [
-      {
-        type: "config",
-        title: "Command Staff Configuration Required",
-        body: "Specific OPD Disciplinary Matrix tiers, exact suspension day minimums/maximums, demotion rules, and termination authority must be configured and inserted by OPD Command Staff. IA investigators do not invent custom punishment durations."
-      }
-    ],
+    subtitle: "Progressive discipline and issuing formal sanctions",
     sections: [
       {
-        title: "9.1 Progressive Discipline Levels",
-        bullets: [
-          "<strong>Documented Verbal Counseling:</strong> Non-punitive supervisory guidance recorded in training/personnel notes for minor first-time infractions.",
-          "<strong>Written Warning / Letter of Reprimand:</strong> Formal written notice placed in the officer's personnel file documenting a policy violation and warning of stricter consequences if repeated (Template 17).",
-          "<strong>Suspension:</strong> Temporary removal from active duty for serious or repeated policy violations, issued only upon Command Staff approval (Template 18).",
-          "<strong>Demotion:</strong> Reduction in rank or removal from a specialized assignment when an officer demonstrates unsuitability for leadership or specialized duties (Template 19).",
-          "<strong>Termination / Dismissal:</strong> Permanent separation from OPD for egregious misconduct, dishonesty, corruption, or severe repeated violations."
-        ]
+        title: "9.1 Progressive Discipline Principles",
+        content: "When an allegation is Sustained, recommended discipline should reflect the severity of the violation, prior disciplinary history, and intent.",
+        steps: [
+          "Level 1 — Verbal Counseling / Coaching (documented by supervisor for minor first-time infractions).",
+          "Level 2 — Formal Written Warning (placed in the officer's personnel record).",
+          "Level 3 — Temporary Suspension (unpaid/duty suspension for serious or repeated violations).",
+          "Level 4 — Demotion or Termination (reserved for severe misconduct, dishonesty, or repeated major violations)."
+        ],
+        calloutType: "config",
+        calloutText: "COMMAND STAFF CONFIGURATION: Specific offense classes, suspension durations, and mandatory penalty ranges must be defined by OPD Command Staff."
       },
       {
-        title: "9.2 Factors Considered in Disciplinary Recommendations",
-        paragraphs: [
-          "When IA is asked to provide a disciplinary recommendation to Command Staff, the investigator must document both aggravating and mitigating circumstances objectively:"
-        ],
-        bullets: [
-          "<strong>Severity & Harm:</strong> The degree of actual or potential harm to the public, fellow officers, or department credibility.",
-          "<strong>Prior Disciplinary History:</strong> Whether the officer has prior sustained violations of a similar nature within the department's lookback period.",
-          "<strong>Intent & Candor:</strong> Whether the violation resulted from an honest split-second error versus intentional misconduct, and whether the officer was truthful during the IA investigation.",
-          "<strong>Overall Service Record:</strong> Commendations, evaluations, and acceptance of responsibility."
-        ]
+        title: "9.2 Issuing Disciplinary Notices",
+        content: "Once Command Staff approves a sanction, deliver the corresponding formal notice (Written Warning, Suspension Notice, or Demotion Notice) and log the date of delivery in the case file."
       }
     ]
   },
   {
-    id: 10,
-    slug: "chapter-10",
+    num: 10,
     title: "Administrative Procedures",
-    subtitle: "Administrative leave, case extensions, supervisory file audits, and appeals.",
-    overview: "Consistent administrative controls keep investigations moving on schedule and ensure extraordinary measures—such as removing an officer from active patrol—are properly justified and approved.",
-    callouts: [
-      {
-        type: "config",
-        title: "Command Staff Configuration Required",
-        body: "Standard investigation completion deadlines (e.g., 14-day or 30-day target windows), appeal filing deadlines, and Appeal Review Board composition must be configured by OPD Command Staff."
-      }
-    ],
+    subtitle: "Administrative leave, status updates, and supervisory audits",
     sections: [
       {
-        title: "10.1 Administrative Leave & Temporary Reassignment",
-        paragraphs: [
-          "An IA investigator may never unilaterally place an officer on Administrative Leave. Leave or non-patrol reassignment requires written Command Staff approval (requested via Template 22) and is reserved for situations where:"
-        ],
-        bullets: [
-          "The officer is involved in a critical incident (e.g., officer-involved shooting or serious in-custody injury).",
-          "The officer's continued presence on active patrol poses an immediate risk to the public, the officer, or the integrity of an ongoing investigation.",
-          "Credible evidence indicates severe misconduct such as corruption, unlawful force, or falsification of records."
-        ],
-        paragraphs2: [
-          "Once approved by Command Staff, deliver Template 13 (Notice of Administrative Leave) to the officer and notify their division commander."
+        title: "10.1 Administrative Leave",
+        content: "Administrative leave is a non-disciplinary measure used when an officer's continued presence on duty could compromise an investigation or public safety.",
+        steps: [
+          "Submit a written request to Command Staff explaining why administrative leave is necessary.",
+          "Upon Command Staff approval, send the Notice of Administrative Leave template to the officer.",
+          "Re-evaluate leave status weekly until the investigation concludes."
         ]
       },
       {
-        title: "10.2 Case Extensions & Audits",
-        bullets: [
-          "<strong>Extension Requests:</strong> If an investigation cannot be completed within the department's standard timeline due to unavailable witnesses or pending external records, the investigator must submit a brief status memo to the IA Supervisor before the deadline expires and send Template 12 (Investigation Update) to the parties.",
-          "<strong>Supervisory File Audits:</strong> The IA Supervisor conducts periodic audits of active and closed files to verify that notices were sent, evidence is properly labeled, and timelines are documented."
-        ]
-      },
-      {
-        title: "10.3 Appeals Overview",
-        paragraphs: [
-          "Officers who receive a Sustained finding or formal disciplinary notice may submit a written appeal within the timeframe established by OPD Command Staff. IA investigators must preserve the complete case file for appellate review and remain neutral throughout the appeal process."
-        ]
+        title: "10.2 Periodic Case Updates",
+        content: "If an investigation remains open beyond initial review, send an Investigation Update to keep involved parties informed of active status without disclosing confidential evidence."
       }
     ]
   },
   {
-    id: 11,
-    slug: "chapter-11",
+    num: 11,
     title: "Records, Confidentiality & Professionalism",
-    subtitle: "Information security, leak prevention, media handling, and IA member conduct.",
-    overview: "Internal Affairs handles the most sensitive information in the department. A single unauthorized disclosure can destroy witness trust, compromise an active case, and damage the credibility of the entire division.",
-    callouts: [
-      {
-        type: "warning",
-        title: "Strict Anti-Leak & Need-to-Know Mandate",
-        body: "Discussing open IA complaints, case details, or officer identities in general department chats, public channels, or with uninvolved personnel is strictly prohibited and grounds for immediate removal from IA and disciplinary action."
-      }
-    ],
+    subtitle: "Information security, file retention, and conduct standards",
     sections: [
       {
-        title: "11.1 Case File Organization & Access Control",
-        bullets: [
-          "<strong>Need-to-Know Access:</strong> Only the assigned investigator, IA Supervisor, and authorized Command Staff may view open case materials.",
-          "<strong>Secure Storage:</strong> Store all evidence, interview transcripts, and drafts exclusively inside restricted IA storage channels—never in personal folders or public shared drives.",
-          "<strong>Complete Audit Trail:</strong> Every notice sent, extension approved, and status update delivered must be logged with date and sender."
-        ]
-      },
-      {
-        title: "11.2 Media & Public Inquiries",
-        paragraphs: [
-          "IA investigators are not authorized to speak to the press or post commentary regarding internal investigations on public platforms. Any external or media request for IA records must be immediately referred to the IA Commander and OPD Public Information / Command Staff."
-        ]
-      },
-      {
-        title: "11.3 Professionalism Standards for IA Personnel",
-        bullets: [
-          "<strong>Lead by Example:</strong> IA members are held to the highest standards of uniform appearance, report quality, radio discipline, and policy compliance.",
-          "<strong>No 'Gotcha' Mentality:</strong> Treat every employee with dignity and respect, even when investigating serious allegations.",
-          "<strong>Emotional Restraint:</strong> Remain calm, objective, and courteous if a complainant or subject officer becomes frustrated or defensive."
-        ]
+        title: "11.1 Confidentiality and Access Control",
+        content: "All IA files, evidence, and interview records are strictly confidential. Discussing active cases outside authorized IA and Command Staff channels is prohibited.",
+        steps: [
+          "Store all case files exclusively in restricted IA folders.",
+          "Never share screenshots, witness names, or draft findings in public or general department channels.",
+          "Verify the recipient's identity and authorization before releasing any case update."
+        ],
+        calloutType: "warning",
+        calloutText: "CONFIDENTIALITY BREACH: Unauthorized disclosure of IA case details is a serious violation subject to immediate removal from IA and disciplinary action."
       }
     ]
   },
   {
-    id: 12,
-    slug: "chapter-12",
+    num: 12,
     title: "Templates & References",
-    subtitle: "All 22 standardized, ready-to-copy Internal Affairs communication templates.",
-    overview: "Use the standardized templates below for all official Internal Affairs correspondence. You can optionally enter case details in the Quick-Fill bar to populate placeholders automatically before copying."
+    subtitle: "Standardized, copy-ready IA communications for every stage",
+    sections: []
   }
 ];
 
-// ============================================================================
-// 2. ALL 22 READY-TO-USE COMMUNICATION TEMPLATES
-// ============================================================================
-const TEMPLATES = [
+const FALLBACK_TEMPLATES = [
   {
-    id: "tpl-01",
-    num: "01",
-    category: "Intake & Complaints",
-    title: "Initial Response to a Complaint",
-    when: "Use immediately upon receiving a new complaint when conducting brief initial intake contact.",
-    body: `Hello [Complainant Name],
+    category: "Intake",
+    title: "1. Initial Response to a Complaint",
+    whenToUse: "Use immediately upon receiving a new complaint to confirm contact and begin intake.",
+    body: `Hello [Recipient Name],
 
-Thank you for contacting the Orlando Police Department Internal Affairs Division. We have received your report regarding the incident on [Date] involving [Officer Name].
+Thank you for contacting the Orlando Police Department Internal Affairs Division. We have received your message regarding the incident on [Date] involving [Officer Name].
 
-Your submission is currently being logged into our system for preliminary review. Once assigned, an Internal Affairs investigator will evaluate the details provided and follow up with you regarding next steps.
-
-If you have any additional documents, screenshots, or video recordings related to this matter, please reply with them so they can be attached to your file.
+Your submission is currently being logged into our intake system. An Internal Affairs investigator will review the details provided and follow up with you shortly regarding next steps.
 
 Respectfully,
 [Investigator Name]
@@ -1339,22 +800,18 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-02",
-    num: "02",
-    category: "Intake & Complaints",
-    title: "Complaint Acknowledgment",
-    when: "Use once a complaint has been formally logged and assigned a Case Number.",
-    body: `Hello [Complainant Name],
+    category: "Intake",
+    title: "2. Complaint Acknowledgment",
+    whenToUse: "Send once a formal Case Number has been assigned to the complaint.",
+    body: `Hello [Recipient Name],
 
-This message confirms that the Orlando Police Department Internal Affairs Division has formally logged your complaint under Case Number [Case Number].
+This message confirms that your complaint has been officially logged by the Orlando Police Department Internal Affairs Division under Case Number [Case Number].
 
-Summary of Matter: [Allegation]
+Summary of Allegation: [Allegation]
 Date of Incident: [Date]
 Assigned Investigator: [Investigator Name]
 
-Your complaint is currently undergoing administrative review and evidence verification. You will be contacted if a formal statement or additional clarification is required, and you will be notified once the review concludes.
-
-Please reference Case Number [Case Number] in all future correspondence regarding this matter.
+Please retain your case number for future reference. We will notify you if additional information is needed or once the review is concluded.
 
 Respectfully,
 [Investigator Name]
@@ -1362,43 +819,37 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-03",
-    num: "03",
-    category: "Intake & Complaints",
-    title: "Request for Additional Information",
-    when: "Use when an incoming complaint lacks essential details needed to screen or investigate.",
-    body: `Hello [Complainant Name],
+    category: "Intake",
+    title: "3. Request for Additional Information",
+    whenToUse: "Use when an initial complaint is missing key details, timestamps, or supporting evidence.",
+    body: `Hello [Recipient Name],
 
-The Internal Affairs Division is reviewing your submission referenced under Case Number [Case Number] regarding the incident on [Date].
+Regarding Case Number [Case Number], the Internal Affairs Division is requesting additional details to complete our review of your report.
 
-To proceed with our evaluation, please provide the following additional information:
-- [Specific Detail Needed #1, e.g., Exact time and location of the incident]
-- [Specific Detail Needed #2, e.g., Involved officer name, badge number, or vehicle number]
-- [Specific Detail Needed #3, e.g., Unedited screenshots, video clips, or witness contact details]
+Please provide the following information if available:
+- Exact date, time, and location of the incident
+- Name(s) or badge number(s) of the involved officer(s)
+- Any screenshots, video recordings, or witness names
 
-Please submit this information by [Response Deadline Date] so we can complete our review without delay. If no response is received by that date, the file will be evaluated based solely on the information currently available.
+Please reply with this information at your earliest convenience so we can proceed with the investigation.
 
-Thank you for your assistance,
+Respectfully,
 [Investigator Name]
 Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-04",
-    num: "04",
-    category: "Investigation & Ride-Alongs",
-    title: "Message Informing an Officer That an Investigation Has Been Opened",
-    when: "Use to formally notify a subject officer when an IA investigation is opened.",
+    category: "Officer Notices",
+    title: "4. Notice of Opened Investigation",
+    whenToUse: "Send to formally notify an officer that an IA investigation has been opened involving their conduct.",
     body: `Hello [Officer Name],
 
-This message serves as formal notification that the Orlando Police Department Internal Affairs Division has opened an administrative investigation under Case Number [Case Number] involving an incident on [Date].
+The Orlando Police Department Internal Affairs Division is formally notifying you that an administrative investigation has been opened under Case Number [Case Number].
 
-Allegation(s) Under Review:
-- [Allegation]
+Incident Date: [Date]
+Allegation(s): [Allegation]
 
-At this stage, no determination or finding has been made. Internal Affairs is gathering relevant records, body-worn camera footage, and statements to establish an objective factual record.
-
-You will be contacted shortly regarding providing your official statement. Please do not discuss the details of this active investigation with potential witnesses or uninvolved personnel.
+You are expected to cooperate fully with this inquiry and preserve any relevant records or recordings in your possession. You will be contacted shortly regarding a statement or interview.
 
 If you have any procedural questions, please contact me directly.
 
@@ -1408,85 +859,19 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-05",
-    num: "05",
-    category: "Interviews & Evidence",
-    title: "Request for an Officer's Statement",
-    when: "Use when requesting a formal written statement from the subject officer or an involved witness officer.",
+    category: "Statements & Interviews",
+    title: "5. Request for an Officer's Statement",
+    whenToUse: "Use to obtain a written account from an accused or involved officer.",
     body: `Hello [Officer Name],
 
-In connection with Internal Affairs Case Number [Case Number] regarding the incident on [Date], you are requested to submit a formal written statement detailing your account of the events.
+In connection with Internal Affairs Case Number [Case Number], you are directed to submit a complete, truthful written statement regarding the incident on [Date] involving [Allegation].
 
-Please ensure your statement addresses:
-1. Your assignment, location, and reason for involvement in the incident.
-2. A clear chronological account of your actions, observations, and communications.
-3. Any specific policies, directives, or circumstances relevant to [Allegation].
-4. Any body-worn camera footage, reports, or witnesses you believe IA should review.
+Please include:
+- A chronological account of your actions and observations
+- Any policies or directives relevant to your decisions during the incident
+- Any supporting logs, reports, or evidence you wish to have considered
 
-Please submit your completed statement to me by [Response Deadline Date]. As a reminder, all personnel are required to provide complete and truthful information during Internal Affairs inquiries.
-
-Thank you,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-06",
-    num: "06",
-    category: "Interviews & Evidence",
-    title: "Request for a Witness Statement",
-    when: "Use when requesting a written account from a civilian or department witness.",
-    body: `Hello [Witness Name],
-
-The Orlando Police Department Internal Affairs Division is conducting an administrative review under Case Number [Case Number] concerning an incident that occurred on [Date] at [Location].
-
-You have been identified as someone who may have witnessed the incident or possess relevant information. We respectfully request that you provide a written account describing:
-- Where you were positioned and how you came to observe the incident.
-- Everything you personally saw and heard, in chronological order.
-- Any photos, videos, or messages you may have recorded during or after the incident.
-
-Please reply with your statement by [Response Deadline Date]. Your cooperation helps ensure a fair, accurate, and objective review.
-
-Thank you for your time,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-07",
-    num: "07",
-    category: "Investigation & Ride-Alongs",
-    title: "Introduction Before an IA Ride-Along",
-    when: "Use prior to shift start to introduce yourself to the officer scheduled for an IA ride-along.",
-    body: `Hello [Officer Name],
-
-I am [Investigator Name] with the Orlando Police Department Internal Affairs Division. I am reaching out ahead of your upcoming shift on [Date] at [Start Time] to coordinate an IA ride-along observation.
-
-Your shift supervisor, [Supervisor Name], has been notified. Please let me know where you would like to meet at the start of watch and confirm your unit callsign for the shift.
-
-I look forward to riding with you and observing patrol operations.
-
-Best regards,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-08",
-    num: "08",
-    category: "Investigation & Ride-Alongs",
-    title: "Explanation of an IA Ride-Along and Its Purpose",
-    when: "Use to clearly explain the scope, neutrality, and purpose of an IA ride-along so the officer knows what to expect.",
-    body: `Hello [Officer Name],
-
-To clarify the purpose of our upcoming ride-along on [Date]: Internal Affairs conducts ride-along observations as part of our division's quality assurance, standards review, and operational support responsibilities [or: in connection with Case Number [Case Number]].
-
-During the shift:
-- You remain in full command of your patrol vehicle, radio traffic, and tactical decisions.
-- I am present strictly as a neutral observer and will not interfere with routine stops or calls for service unless an immediate safety issue arises.
-- Following the shift, I will share brief, constructive feedback with you and log a standard observation summary.
-
-Please let me know if you have any questions prior to shift start.
+Please submit your written statement to me no later than [Date].
 
 Respectfully,
 [Investigator Name]
@@ -1494,84 +879,16 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-09",
-    num: "09",
-    category: "Investigation & Ride-Alongs",
-    title: "Follow-Up After a Ride-Along",
-    when: "Use after completing an IA ride-along to document feedback and close out the observation.",
-    body: `Hello [Officer Name],
-
-Thank you for your professionalism and cooperation during our ride-along on [Date].
-
-Summary of Observations:
-- Positive Highlights: [Note strengths such as radio clarity, de-escalation, or policy compliance]
-- Areas for Continued Focus: [Note any minor coaching points, or state "None noted"]
-
-This observation has been documented in our division log [reference Case Number [Case Number] if applicable]. Keep up the solid work, and feel free to reach out if you have any questions.
-
-Respectfully,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-10",
-    num: "10",
-    category: "Interviews & Evidence",
-    title: "Interview Invitation",
-    when: "Use to schedule a live voice or in-person IA interview with an officer, complainant, or witness.",
-    body: `Hello [Interviewee Name],
-
-You are invited to attend an official Internal Affairs interview regarding Case Number [Case Number] (Incident Date: [Date]).
-
-Interview Details:
-- Date: [Interview Date]
-- Time: [Interview Time]
-- Location / Channel: [Interview Location or Secure Voice Channel]
-- Conducting Investigator: [Investigator Name]
-
-Please confirm your availability for this time slot by [Confirmation Deadline]. If a scheduling conflict exists due to duty assignment or emergency, notify me immediately so we can arrange an alternate time.
-
-Thank you,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-11",
-    num: "11",
-    category: "Interviews & Evidence",
-    title: "Evidence Request",
-    when: "Use to request BWC footage, CAD logs, reports, or digital files for an open case.",
-    body: `Hello [Recipient Name / Unit],
-
-The Internal Affairs Division is requesting the following records in connection with active Case Number [Case Number] (Incident Date: [Date]):
-
-Requested Items:
-1. [e.g., Unedited Body-Worn Camera footage for [Officer Name] between [Start Time] and [End Time]]
-2. [e.g., Full CAD call log and unit dispatch history for Incident #[CAD Number]]
-3. [e.g., Copy of Incident / Arrest Report #[Report Number]]
-
-Please provide unedited copies of these materials by [Deadline Date] so they may be preserved in the official case file. Confirm receipt of this request at your earliest convenience.
-
-Thank you,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-12",
-    num: "12",
-    category: "Investigation & Ride-Alongs",
-    title: "Investigation Update",
-    when: "Use to provide a periodic status update to a complainant or subject officer while a case remains open.",
+    category: "Statements & Interviews",
+    title: "6. Request for a Witness Statement",
+    whenToUse: "Use when requesting a written account from a civilian or officer witness.",
     body: `Hello [Recipient Name],
 
-This is a routine status update regarding Internal Affairs Case Number [Case Number] concerning the incident on [Date].
+The Orlando Police Department Internal Affairs Division is investigating an incident that occurred on [Date] (Case Number [Case Number]) and has identified you as a potential witness.
 
-The investigation remains active. Our division is currently completing [e.g., evidence review / witness interviews / supervisory review]. No final determination has been reached at this stage.
+Please provide a written statement describing everything you observed or heard during the incident, along with any relevant screenshots, clips, or logs you may have.
 
-You will receive formal notification as soon as the investigation concludes. Thank you for your continued patience.
+Please submit your statement by [Date]. Thank you for your assistance in helping us maintain an accurate and fair record.
 
 Respectfully,
 [Investigator Name]
@@ -1579,46 +896,233 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-13",
-    num: "13",
-    category: "Findings & Discipline",
-    title: "Notice of Administrative Leave",
-    when: "Use ONLY after written Command Staff approval to place an officer on temporary administrative leave.",
+    category: "Ride-Along",
+    title: "7. Introduction Before an IA Ride-Along",
+    whenToUse: "Send to an officer prior to joining their patrol shift for an IA ride-along.",
     body: `Hello [Officer Name],
 
-By authorization of Orlando Police Department Command Staff, you are hereby placed on temporary Administrative Leave effective [Effective Date and Time] pending the outcome of Internal Affairs Case Number [Case Number].
+I am [Investigator Name] with the Orlando Police Department Internal Affairs Division. I will be conducting an official IA ride-along with you during your upcoming shift on [Date].
 
-During this administrative leave period:
-- You are relieved of active patrol and enforcement duties until further written notice.
-- Administrative leave is a precautionary administrative measure and does not constitute a final finding of misconduct.
-- You must remain available during standard hours to respond to Internal Affairs or Command Staff inquiries.
-- You must refrain from discussing the investigation with potential witnesses or interfering with the inquiry.
-
-Please confirm receipt of this notice immediately.
+Please let me know your scheduled start time and starting patrol location so we can coordinate prior to briefing.
 
 Respectfully,
 [Investigator Name]
-On behalf of OPD Command Staff
-Internal Affairs Division`
+Internal Affairs Division
+Orlando Police Department`
   },
   {
-    id: "tpl-14",
-    num: "14",
-    category: "Findings & Discipline",
-    title: "Notice of Investigation Findings",
-    when: "Use to inform a complainant or involved party that the investigation has concluded with an official disposition.",
+    category: "Ride-Along",
+    title: "8. Explanation of an IA Ride-Along and Its Purpose",
+    whenToUse: "Use to clarify the purpose and expectations of an IA ride-along to the officer.",
+    body: `Hello [Officer Name],
+
+To clarify ahead of our ride-along on [Date], this observation is part of standard Internal Affairs oversight and operational review.
+
+During the shift, I will observe routine patrol operations, radio communications, and departmental SOP compliance. Please perform your duties normally; I will not interfere with active calls unless safety requires intervention.
+
+If you have any questions beforehand, feel free to reach out.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Ride-Along",
+    title: "9. Follow-Up After a Ride-Along",
+    whenToUse: "Send after completing an IA ride-along to document completion and share feedback.",
+    body: `Hello [Officer Name],
+
+Thank you for your professionalism and cooperation during our Internal Affairs ride-along on [Date].
+
+Our observation summary has been logged in division records. [Insert brief feedback or note that no policy concerns were observed.]
+
+Please continue maintaining departmental standards, and reach out if you have any questions.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Statements & Interviews",
+    title: "10. Interview Invitation",
+    whenToUse: "Use to schedule a live voice or in-person IA interview with an officer or witness.",
+    body: `Hello [Recipient Name],
+
+The Orlando Police Department Internal Affairs Division is scheduling an interview with you regarding Case Number [Case Number] (Incident Date: [Date]).
+
+Please reply with your availability over the next 48 hours so we can confirm a time. The interview is expected to take approximately 20–30 minutes.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Evidence & Updates",
+    title: "11. Evidence Request",
+    whenToUse: "Use when requesting bodycam, dashcam, CAD logs, or screenshots from an officer or unit.",
+    body: `Hello [Recipient Name],
+
+For Internal Affairs Case Number [Case Number], please provide all available evidence related to the incident on [Date], including:
+- Unedited video or audio recordings
+- Dispatch / CAD logs and incident reports
+- Relevant screenshots or written communications
+
+Please submit all materials in their original, unedited format by [Date].
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Evidence & Updates",
+    title: "12. Investigation Update",
+    whenToUse: "Use to provide an official status update while a case remains open.",
+    body: `Hello [Recipient Name],
+
+This is a status update regarding Internal Affairs Case Number [Case Number].
+
+The investigation remains active as our division completes evidence review and statement verification. No final determination has been made at this stage. You will be notified promptly once the investigation concludes.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Officer Notices",
+    title: "13. Notice of Administrative Leave",
+    whenToUse: "Send only after Command Staff approves placing an officer on administrative leave.",
+    body: `Hello [Officer Name],
+
+By authorization of OPD Command Staff, you are hereby placed on Administrative Leave effective [Date] pending the outcome of Internal Affairs Case Number [Case Number] regarding [Allegation].
+
+While on administrative leave, you are relieved of all active duty assignments and must remain available for IA interviews or Command Staff directives. This action is administrative in nature and does not represent a final finding.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Findings & Closure",
+    title: "14. Notice of Investigation Findings",
+    whenToUse: "Send to the accused officer once Command Staff approves the final disposition.",
+    body: `Hello [Officer Name],
+
+The Internal Affairs Division has concluded its investigation under Case Number [Case Number] concerning the incident on [Date].
+
+Allegation: [Allegation]
+Official Disposition: [Sustained / Not Sustained / Exonerated / Unfounded]
+
+Please review any attached follow-up instructions. If you have questions regarding this determination, contact Internal Affairs or your chain of command.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Findings & Closure",
+    title: "15. Sustained Allegation Notice",
+    whenToUse: "Send when an allegation is Sustained by a preponderance of the evidence.",
+    body: `Hello [Officer Name],
+
+Following a complete review of the evidence in Case Number [Case Number] (Incident Date: [Date]), the allegation of [Allegation] has been determined to be SUSTAINED.
+
+This finding means the evidence established that a violation of Orlando Police Department policy occurred. This case has been forwarded to Command Staff for appropriate disciplinary action, which will be communicated to you separately.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Findings & Closure",
+    title: "16. Unfounded Allegation Notice",
+    whenToUse: "Send when the evidence proves the alleged misconduct did not occur.",
+    body: `Hello [Officer Name],
+
+Following a complete review of the evidence in Case Number [Case Number] (Incident Date: [Date]), the allegation of [Allegation] has been determined to be UNFOUNDED.
+
+The investigation established that the alleged misconduct did not occur. No disciplinary action will be taken, and this matter is now closed.
+
+Respectfully,
+[Investigator Name]
+Internal Affairs Division
+Orlando Police Department`
+  },
+  {
+    category: "Disciplinary",
+    title: "17. Written Warning",
+    whenToUse: "Issue upon Command Staff approval for a Sustained minor or first-time violation.",
+    body: `OFFICIAL WRITTEN WARNING — ORLANDO POLICE DEPARTMENT
+
+Officer: [Officer Name]
+Case Number: [Case Number]
+Date: [Date]
+Sustained Violation: [Allegation]
+
+This Written Warning serves as formal notice that your conduct on [Date] violated Orlando Police Department standards. You are expected to immediately correct this conduct and adhere strictly to all departmental policies.
+
+Further violations of a similar nature will result in progressive disciplinary action up to suspension or termination.
+
+Issued by:
+[Investigator Name]
+Internal Affairs Division (Authorized by Command Staff)`
+  },
+  {
+    category: "Disciplinary",
+    title: "18. Suspension Notice",
+    whenToUse: "Issue upon Command Staff approval for a Sustained serious or repeated violation.",
+    body: `NOTICE OF SUSPENSION — ORLANDO POLICE DEPARTMENT
+
+Officer: [Officer Name]
+Case Number: [Case Number]
+Effective Date: [Date]
+Sustained Violation: [Allegation]
+
+By order of OPD Command Staff, you are hereby suspended from duty for [Duration — Configured by Command Staff] following the sustained findings in Case Number [Case Number].
+
+During your suspension, you may not perform any law enforcement duties or represent the department in an official capacity.
+
+Issued by:
+[Investigator Name]
+Internal Affairs Division (Authorized by Command Staff)`
+  },
+  {
+    category: "Disciplinary",
+    title: "19. Demotion Notice",
+    whenToUse: "Issue upon Command Staff approval when a Sustained violation warrants rank reduction.",
+    body: `NOTICE OF DEMOTION — ORLANDO POLICE DEPARTMENT
+
+Officer: [Officer Name]
+Case Number: [Case Number]
+Effective Date: [Date]
+Sustained Violation: [Allegation]
+
+By order of OPD Command Staff, you are hereby demoted from [Current Rank] to [New Rank] effective [Date] as a result of the sustained findings in Case Number [Case Number].
+
+Please report to your division supervisor for updated assignment duties.
+
+Issued by:
+[Investigator Name]
+Internal Affairs Division (Authorized by Command Staff)`
+  },
+  {
+    category: "Findings & Closure",
+    title: "20. Case Closure Notification",
+    whenToUse: "Send to the complainant once the investigation is officially closed.",
     body: `Hello [Recipient Name],
 
 The Orlando Police Department Internal Affairs Division has completed its investigation into Case Number [Case Number] regarding the incident on [Date].
 
-After a thorough review of all available evidence, statements, and department records, the following official determination has been approved:
+All available evidence and statements were thoroughly reviewed, and the case is now officially closed. While specific personnel actions remain confidential under department policy, appropriate administrative measures have been taken where warranted.
 
-- Allegation: [Allegation]
-- Official Disposition: [Sustained / Not Sustained / Exonerated / Unfounded]
-
-[Optional brief neutral summary, e.g., "Appropriate administrative action has been initiated in accordance with department policy." — Note: Do not disclose confidential personnel records to external complainants.]
-
-Thank you for bringing this matter to our attention and cooperating with our review process.
+Thank you for bringing this matter to our attention.
 
 Respectfully,
 [Investigator Name]
@@ -1626,144 +1130,16 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-15",
-    num: "15",
-    category: "Findings & Discipline",
-    title: "Sustained Allegation Notice",
-    when: "Use to formally notify a subject officer that an allegation has been Sustained following Command approval.",
-    body: `Hello [Officer Name],
-
-This notice informs you that the Internal Affairs investigation under Case Number [Case Number] (Incident Date: [Date]) has concluded and received Command Staff review.
-
-Based on a preponderance of the credible evidence reviewed during the investigation, the following finding has been entered:
-
-- Allegation: [Allegation]
-- Finding: SUSTAINED
-- Summary Basis: [Brief, factual statement of policy violated and supporting evidence]
-
-Any resulting corrective or disciplinary action is issued separately under Command Staff authorization. Information regarding your right to review or appeal this finding under OPD policy is available through [Command Staff / Appeal Contact].
-
-Respectfully,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-16",
-    num: "16",
-    category: "Findings & Discipline",
-    title: "Unfounded Allegation Notice",
-    when: "Use to notify a subject officer when an allegation is determined to be Unfounded (or Exonerated).",
-    body: `Hello [Officer Name],
-
-This notice confirms that the Internal Affairs investigation under Case Number [Case Number] regarding the incident on [Date] has formally concluded.
-
-Following an objective review of body-worn camera footage, department records, and statements, the following disposition has been approved:
-
-- Allegation: [Allegation]
-- Finding: UNFOUNDED [or: EXONERATED]
-
-No disciplinary action will result from this allegation, and the case file has been closed accordingly. Thank you for your cooperation throughout the review process.
-
-Respectfully,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-17",
-    num: "17",
-    category: "Findings & Discipline",
-    title: "Written Warning",
-    when: "Use ONLY upon Command Staff approval to issue a formal Written Warning for a Sustained violation.",
-    body: `ORLANDO POLICE DEPARTMENT — FORMAL WRITTEN WARNING
-
-To: [Officer Name]
-Case Number: [Case Number]
-Date Issued: [Date]
-Approved By: [Command Staff Approver Name & Rank]
-
-This Written Warning is issued following the Sustained finding in Internal Affairs Case Number [Case Number] regarding [Allegation].
-
-Summary of Violation:
-On [Date of Incident], the investigation established that your actions failed to comply with [OPD Policy / General Order Reference].
-
-Corrective Expectation:
-You are directed to adhere strictly to all Orlando Police Department policies and standard operating procedures moving forward. A copy of this Written Warning will be placed in your personnel file. Any future violations of a similar nature may result in more severe disciplinary action, up to and including suspension, demotion, or termination.
-
-Please acknowledge receipt of this notice.
-
-Issued By:
-[Investigator / Supervisor Name]
-Internal Affairs Division`
-  },
-  {
-    id: "tpl-18",
-    num: "18",
-    category: "Findings & Discipline",
-    title: "Suspension Notice",
-    when: "Use ONLY upon written Command Staff authorization to issue a disciplinary suspension.",
-    body: `ORLANDO POLICE DEPARTMENT — NOTICE OF DISCIPLINARY SUSPENSION
-
-To: [Officer Name]
-Case Number: [Case Number]
-Date Issued: [Date]
-Authorized By: [Command Staff Approver Name & Rank]
-
-Following the Sustained finding in Internal Affairs Case Number [Case Number] concerning [Allegation], Orlando Police Department Command Staff has authorized a disciplinary suspension.
-
-Suspension Terms (As Configured by Command Staff):
-- Duration: [Approved Suspension Duration]
-- Effective Start: [Start Date and Time]
-- Scheduled Return to Duty: [Return Date and Time]
-
-During this suspension, you may not exercise police powers, wear the OPD uniform, or access restricted duty assignments. Prior to returning to duty, you must check in with [Supervisor / Command Contact].
-
-Please acknowledge receipt of this notice immediately.
-
-Issued By:
-[Investigator / Supervisor Name]
-Internal Affairs Division`
-  },
-  {
-    id: "tpl-19",
-    num: "19",
-    category: "Findings & Discipline",
-    title: "Demotion Notice",
-    when: "Use ONLY upon written Command Staff authorization to issue a rank or assignment demotion.",
-    body: `ORLANDO POLICE DEPARTMENT — NOTICE OF DEMOTION
-
-To: [Officer Name]
-Case Number: [Case Number]
-Date Issued: [Date]
-Authorized By: [Command Staff Approver Name & Rank]
-
-Following the Sustained finding in Internal Affairs Case Number [Case Number] regarding [Allegation], Orlando Police Department Command Staff has authorized an administrative demotion.
-
-Demotion Details:
-- Previous Rank / Assignment: [Current Rank / Role]
-- New Rank / Assignment: [New Rank / Role]
-- Effective Date: [Effective Date]
-
-This decision reflects Command Staff's determination regarding leadership and operational accountability standards. You are expected to transition into your reassigned duties professionally and comply fully with all department directives.
-
-Please acknowledge receipt of this notice.
-
-Issued By:
-[Investigator / Supervisor Name]
-Internal Affairs Division`
-  },
-  {
-    id: "tpl-20",
-    num: "20",
-    category: "Findings & Discipline",
-    title: "Case Closure Notification",
-    when: "Use to notify relevant parties when a file has been officially closed and archived.",
+    category: "Command & Supervisors",
+    title: "21. Message to a Supervisor Requesting Assistance",
+    whenToUse: "Use when requesting patrol logs, shift rosters, or assistance locating a witness/officer.",
     body: `Hello [Recipient Name],
 
-This message serves as confirmation that Internal Affairs Case Number [Case Number] (Incident Date: [Date]) has completed all required investigative, supervisory, and notification steps and is now officially CLOSED.
+The Internal Affairs Division is requesting your assistance in connection with Case Number [Case Number] (Incident Date: [Date]).
 
-No further submissions or actions are required regarding this file. The complete record has been archived in accordance with Orlando Police Department Internal Affairs record retention standards.
+Could you please provide [shift roster / patrol logs / supervisor incident notes] for [Officer Name] by [Date]? Please keep this request confidential and do not discuss the inquiry outside authorized supervisory channels.
+
+Thank you for your cooperation.
 
 Respectfully,
 [Investigator Name]
@@ -1771,47 +1147,18 @@ Internal Affairs Division
 Orlando Police Department`
   },
   {
-    id: "tpl-21",
-    num: "21",
-    category: "Supervisory & Command Escalation",
-    title: "Message to a Supervisor Requesting Assistance",
-    when: "Use to coordinate with a Patrol or Division Supervisor for scheduling, BWC pulls, or supervisory referrals.",
-    body: `Hello [Supervisor Name],
+    category: "Command & Supervisors",
+    title: "22. Message to Command Staff Requesting Approval",
+    whenToUse: "Use when requesting Command Staff authorization for leave, case closure, or discipline.",
+    body: `Command Staff,
 
-I am reaching out from the Internal Affairs Division regarding Case Number [Case Number] involving [Officer Name] (Incident Date: [Date]).
+Internal Affairs is submitting Case Number [Case Number] involving [Officer Name] (Incident Date: [Date]) for Command Staff review and authorization.
 
-To assist with our review, could you please help coordinate the following:
-- [e.g., Confirm [Officer Name]'s upcoming duty schedule so IA can arrange an interview / ride-along]
-- [e.g., Verify whether any shift-level report or BWC tag was submitted for this incident]
+Allegation: [Allegation]
+Recommended Action: [Administrative Leave / Case Closure / Written Warning / Suspension / Demotion]
+Summary of Basis: [Brief factual summary of evidence and finding]
 
-Please keep this request confidential and refrain from discussing specifics with uninvolved personnel. Let me know once this is completed or if you have any questions.
-
-Thank you for your assistance,
-[Investigator Name]
-Internal Affairs Division
-Orlando Police Department`
-  },
-  {
-    id: "tpl-22",
-    num: "22",
-    category: "Supervisory & Command Escalation",
-    title: "Message to Command Staff Requesting Approval",
-    when: "Use to request formal Command Staff authorization for administrative leave, case disposition, discipline, or escalation.",
-    body: `To: [Command Staff Recipient Name & Rank]
-From: [Investigator Name], Internal Affairs Division
-Subject: Command Approval Request — Case Number [Case Number]
-
-Hello [Command Staff Name],
-
-I am submitting the following action request in connection with Internal Affairs Case Number [Case Number] involving [Officer Name] (Incident Date: [Date]):
-
-Allegation(s): [Allegation]
-Action Requested: [e.g., Approval of Administrative Leave / Final Disposition Sign-Off / Disciplinary Recommendation / Non-Cooperation Escalation]
-
-Factual Summary & Justification:
-[Provide concise, objective 3–5 sentence summary of verified evidence and why the requested action is warranted.]
-
-The complete case file and supporting evidence index are attached/available for your review. Please advise once approved or if additional information is needed.
+Please confirm approval or provide further instructions so we may proceed accordingly.
 
 Respectfully,
 [Investigator Name]
@@ -1821,613 +1168,493 @@ Orlando Police Department`
 ];
 
 // ============================================================================
-// 3. STATE & DOM REFERENCES
+// STATE & INITIALIZATION
 // ============================================================================
-const state = {
-  view: "home", // "home" | "chapter" | "search"
-  chapterIndex: 0,
-  templateCategory: "All",
-  searchQuery: "",
-  quickFill: {
-    caseNumber: "",
-    officerName: "",
-    date: "",
-    allegation: "",
-    investigatorName: "",
-    recipientName: ""
-  }
+let chaptersData = [];
+let templatesData = [];
+let currentView = { type: "home", index: 0 };
+let activeCategory = "All";
+let quickFill = {
+  "[Officer Name]": "",
+  "[Case Number]": "",
+  "[Date]": "",
+  "[Allegation]": "",
+  "[Investigator Name]": "",
+  "[Recipient Name]": ""
 };
 
-const navEl = document.getElementById("navigation");
-const contentEl = document.getElementById("content");
-const breadcrumbEl = document.getElementById("topbar-breadcrumb");
-const searchInputEl = document.getElementById("searchInput");
-const searchClearEl = document.getElementById("searchClear");
-const sidebarEl = document.getElementById("sidebar");
-const backdropEl = document.getElementById("backdrop");
+// RFC-4180 Compliant CSV Parser (handles commas, quotes, and multi-line cells)
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        cell += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(cell);
+        cell = "";
+      } else if (ch === "\r" && next === "\n") {
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = "";
+        i++;
+      } else if (ch === "\n" || ch === "\r") {
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += ch;
+      }
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  if (rows.length < 2) return [];
+
+  const headers = rows[0].map(h => h.trim().toLowerCase());
+  const objects = [];
+  for (let r = 1; r < rows.length; r++) {
+    if (rows[r].every(v => !v.trim())) continue;
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h] = (rows[r][idx] || "").trim();
+    });
+    objects.push(obj);
+  }
+  return objects;
+}
+
+function buildChaptersFromRows(rows) {
+  const map = new Map();
+  rows.forEach(r => {
+    const num = parseInt(r.chapter_num, 10) || (map.size + 1);
+    if (!map.has(num)) {
+      map.set(num, {
+        num: num,
+        title: r.chapter_title || `Chapter ${num}`,
+        subtitle: r.chapter_subtitle || "",
+        sections: []
+      });
+    }
+    const ch = map.get(num);
+    if (!ch.subtitle && r.chapter_subtitle) ch.subtitle = r.chapter_subtitle;
+    if (r.section_title || r.content || r.steps || r.callout_text) {
+      const stepsArr = r.steps
+        ? r.steps.split(/\||\n/).map(s => s.trim()).filter(Boolean)
+        : [];
+      ch.sections.push({
+        title: r.section_title || "",
+        content: r.content || "",
+        steps: stepsArr,
+        calloutType: (r.callout_type || "").toLowerCase(),
+        calloutText: r.callout_text || ""
+      });
+    }
+  });
+  return Array.from(map.values()).sort((a, b) => a.num - b.num);
+}
+
+function buildTemplatesFromRows(rows) {
+  return rows
+    .filter(r => r.title || r.body)
+    .map(r => ({
+      category: r.category || "General",
+      title: r.title || "Untitled Template",
+      whenToUse: r.when_to_use || "",
+      body: r.body || "",
+      notes: r.notes || ""
+    }));
+}
+
+async function initHandbook() {
+  const dot = document.getElementById("syncDot");
+  const statusText = document.getElementById("syncText");
+
+  try {
+    const [chRes, tmRes] = await Promise.all([
+      fetch(CHAPTERS_CSV_URL, { cache: "no-store" }),
+      fetch(TEMPLATES_CSV_URL, { cache: "no-store" })
+    ]);
+
+    if (!chRes.ok || !tmRes.ok) throw new Error("Network response not ok");
+
+    const [chCsv, tmCsv] = await Promise.all([chRes.text(), tmRes.text()]);
+    const parsedChRows = parseCSV(chCsv);
+    const parsedTmRows = parseCSV(tmCsv);
+
+    const liveChapters = buildChaptersFromRows(parsedChRows);
+    const liveTemplates = buildTemplatesFromRows(parsedTmRows);
+
+    chaptersData = liveChapters.length > 0 ? liveChapters : FALLBACK_CHAPTERS;
+    templatesData = liveTemplates.length > 0 ? liveTemplates : FALLBACK_TEMPLATES;
+
+    if (liveChapters.length > 0 || liveTemplates.length > 0) {
+      dot.classList.add("live");
+      statusText.textContent = "Synced with Google Sheets";
+    } else {
+      dot.classList.add("fallback");
+      statusText.textContent = "Sheet ready (Default loaded)";
+    }
+  } catch (err) {
+    chaptersData = FALLBACK_CHAPTERS;
+    templatesData = FALLBACK_TEMPLATES;
+    dot.classList.add("fallback");
+    statusText.textContent = "Offline fallback active";
+  }
+
+  renderSidebar();
+  handleHashRoute();
+}
 
 // ============================================================================
-// 4. SECURITY HELPER (XSS-SAFE ESCAPING)
+// NAVIGATION & RENDERING
 // ============================================================================
-function escapeHtml(str) {
-  return String(str)
+function escapeHTML(str) {
+  return String(str || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+    .replace(/"/g, "&quot;");
 }
 
-// ============================================================================
-// 5. NAVIGATION SIDEBAR SETUP & MOBILE DRAWER
-// ============================================================================
-function buildSidebar() {
-  navEl.innerHTML = "";
+function renderSidebar() {
+  const nav = document.getElementById("navigation");
+  nav.innerHTML = "";
 
   const homeBtn = document.createElement("button");
-  homeBtn.type = "button";
   homeBtn.id = "nav-home";
-  homeBtn.innerHTML = `<span class="nav-num">00</span><span>Overview &amp; Index</span>`;
-  homeBtn.onclick = () => navigateTo("home");
-  navEl.appendChild(homeBtn);
+  homeBtn.innerHTML = `<span class="nav-num">00</span><span>Handbook Overview</span>`;
+  homeBtn.onclick = () => goHome();
+  nav.appendChild(homeBtn);
 
-  CHAPTERS.forEach((ch, idx) => {
+  chaptersData.forEach((ch, idx) => {
     const btn = document.createElement("button");
-    btn.type = "button";
     btn.id = `nav-ch-${idx}`;
-    const numStr = String(ch.id).padStart(2, "0");
-    btn.innerHTML = `<span class="nav-num">${numStr}</span><span>${escapeHtml(ch.title)}</span>`;
-    btn.onclick = () => navigateTo("chapter", idx);
-    navEl.appendChild(btn);
+    btn.innerHTML = `<span class="nav-num">${String(ch.num).padStart(2, "0")}</span><span>${escapeHTML(ch.title)}</span>`;
+    btn.onclick = () => showChapter(idx);
+    nav.appendChild(btn);
   });
 }
 
-function updateActiveNav() {
-  document.querySelectorAll(".nav button").forEach(btn => btn.classList.remove("active"));
-  if (state.view === "home") {
-    const homeBtn = document.getElementById("nav-home");
-    if (homeBtn) homeBtn.classList.add("active");
-  } else if (state.view === "chapter") {
-    const chBtn = document.getElementById(`nav-ch-${state.chapterIndex}`);
-    if (chBtn) chBtn.classList.add("active");
-  }
+function setActiveNav(id) {
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
 }
 
-function toggleMenu() {
-  sidebarEl.classList.toggle("open");
-  backdropEl.classList.toggle("visible");
-}
+function goHome(updateHash = true) {
+  currentView = { type: "home", index: 0 };
+  setActiveNav("nav-home");
+  document.getElementById("topbarPath").textContent = "INTERNAL AFFAIRS / HANDBOOK OVERVIEW";
+  if (updateHash) history.replaceState(null, "", "#home");
 
-function closeMenu() {
-  sidebarEl.classList.remove("open");
-  backdropEl.classList.remove("visible");
-}
-
-// ============================================================================
-// 6. ROUTING & NAVIGATION
-// ============================================================================
-function navigateTo(view, chapterIndex = 0, updateHash = true) {
-  state.view = view;
-  state.chapterIndex = chapterIndex;
-  state.searchQuery = "";
-  searchInputEl.value = "";
-  searchClearEl.classList.remove("visible");
-
-  closeMenu();
-  updateActiveNav();
-
-  if (view === "home") {
-    breadcrumbEl.textContent = "INTERNAL AFFAIRS / HANDBOOK / OVERVIEW";
-    if (updateHash) history.replaceState(null, "", "#home");
-    renderHome();
-  } else if (view === "chapter") {
-    const ch = CHAPTERS[chapterIndex];
-    breadcrumbEl.textContent = `INTERNAL AFFAIRS / CHAPTER ${String(ch.id).padStart(2, "0")}`;
-    if (updateHash) history.replaceState(null, "", `#${ch.slug}`);
-    renderChapter(chapterIndex);
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function handleHashChange() {
-  const hash = window.location.hash.replace("#", "").trim().toLowerCase();
-  if (!hash || hash === "home") {
-    navigateTo("home", 0, false);
-    return;
-  }
-  if (hash === "templates") {
-    navigateTo("chapter", 11, false);
-    return;
-  }
-  const idx = CHAPTERS.findIndex(c => c.slug === hash);
-  if (idx !== -1) {
-    navigateTo("chapter", idx, false);
-  } else {
-    navigateTo("home", 0, false);
-  }
-}
-
-window.addEventListener("hashchange", handleHashChange);
-
-// ============================================================================
-// 7. RENDER HOME OVERVIEW
-// ============================================================================
-function renderHome() {
-  const cardsHtml = CHAPTERS.map((ch, idx) => `
-    <div class="card" onclick="navigateTo('chapter', ${idx})" role="button" tabindex="0"
-         onkeydown="if(event.key==='Enter'||event.key===' ')navigateTo('chapter', ${idx})">
-      <div>
-        <div class="number">CHAPTER ${String(ch.id).padStart(2, "0")}</div>
-        <h3>${escapeHtml(ch.title)}</h3>
-        <p>${escapeHtml(ch.subtitle)}</p>
-      </div>
-    </div>
-  `).join("");
-
-  contentEl.innerHTML = `
-    <div class="breadcrumb">ORLANDO POLICE DEPARTMENT · INTERNAL AFFAIRS DIVISION</div>
-    <div class="eyebrow">OFFICIAL OPERATIONAL HANDBOOK</div>
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <div class="eyebrow">ORLANDO POLICE DEPARTMENT</div>
     <h1>Internal Affairs Handbook 3.0</h1>
-    <p class="intro">
-      Standardized investigative procedures, administrative rules, evidentiary standards, and ready-to-use communication templates for the Orlando Police Department Internal Affairs Division.
-    </p>
+    <p class="intro">Official administrative procedures, investigative standards, disciplinary guidelines, and standardized communication templates for the Internal Affairs Division.</p>
 
-    <div class="callout">
-      <strong>Operational Mandate</strong>
-      <p>
-        This handbook provides step-by-step guidance for new and active Internal Affairs personnel. Follow Chapters 04–08 sequentially for case management, and use Chapter 12 for all standardized notices, interview requests, ride-along communications, and Command escalations.
-      </p>
-    </div>
-
-    <div class="callout config">
-      <strong>Command Staff Policy Note</strong>
-      <p>
-        Where department-specific rank mappings, timeline windows, or disciplinary duration matrices apply, this handbook explicitly flags items requiring configuration by OPD Command Staff rather than assuming unverified rules.
-      </p>
+    <div class="notice">
+      <strong>DIVISION MANDATE &amp; IMPARTIALITY</strong>
+      <p>Every Internal Affairs inquiry must be objective, evidence-based, and thoroughly documented. Investigators gather facts independently; formal sanctions and administrative leave require Command Staff approval.</p>
     </div>
 
     <h2>Handbook Chapters</h2>
-    <p>Select any chapter below, use the left navigation panel, or type in the top search bar to locate specific procedures and templates.</p>
+    <p>Select a chapter below or use the top search bar to jump directly to any procedure or message template.</p>
 
-    <div class="grid">${cardsHtml}</div>
-
-    <div class="footer">
-      <span>ORLANDO POLICE DEPARTMENT · INTERNAL AFFAIRS DIVISION</span>
-      <span>HANDBOOK VERSION 3.0</span>
+    <div class="grid">
+      ${chaptersData.map((ch, idx) => `
+        <div class="card" onclick="showChapter(${idx})">
+          <div class="number">CHAPTER ${String(ch.num).padStart(2, "0")}</div>
+          <h3>${escapeHTML(ch.title)}</h3>
+          <p>${escapeHTML(ch.subtitle)}</p>
+        </div>
+      `).join("")}
     </div>
+
+    <div class="footer">ORLANDO POLICE DEPARTMENT &middot; INTERNAL AFFAIRS DIVISION &middot; HANDBOOK 3.0</div>
   `;
+  closeMenu();
+  window.scrollTo(0, 0);
 }
 
-// ============================================================================
-// 8. RENDER INDIVIDUAL CHAPTER (INCLUDING CHAPTER 12 TEMPLATES)
-// ============================================================================
-function renderChapter(idx) {
-  const ch = CHAPTERS[idx];
-  const numStr = String(ch.id).padStart(2, "0");
+function showChapter(idx, updateHash = true) {
+  const ch = chaptersData[idx];
+  if (!ch) return goHome();
 
-  // Special full interactive template library for Chapter 12
-  if (ch.id === 12) {
-    renderTemplatesChapter(ch, idx);
-    return;
-  }
+  currentView = { type: "chapter", index: idx };
+  setActiveNav(`nav-ch-${idx}`);
+  document.getElementById("topbarPath").textContent = `HANDBOOK / CHAPTER ${String(ch.num).padStart(2, "0")}`;
+  if (updateHash) history.replaceState(null, "", `#chapter-${ch.num}`);
 
-  const calloutsHtml = (ch.callouts || []).map(c => `
-    <div class="callout ${c.type || ""}">
-      <strong>${escapeHtml(c.title)}</strong>
-      <p>${escapeHtml(c.body)}</p>
-    </div>
-  `).join("");
-
-  const sectionsHtml = ch.sections.map(sec => {
-    let inner = `<h3>${escapeHtml(sec.title)}</h3>`;
-
-    if (sec.paragraphs) {
-      sec.paragraphs.forEach(p => {
-        inner += `<p>${escapeHtml(p)}</p>`;
-      });
-    }
-
-    if (sec.bullets) {
-      inner += `<ul class="clean-list">${sec.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`;
-    }
-
-    if (sec.steps) {
-      inner += `<ol class="step-list">${sec.steps.map(s => `<li>${s}</li>`).join("")}</ol>`;
-    }
-
-    if (sec.paragraphs2) {
-      sec.paragraphs2.forEach(p => {
-        inner += `<p>${escapeHtml(p)}</p>`;
-      });
-    }
-
-    if (sec.split) {
-      inner += `
-        <div class="split-grid">
-          <div class="split-card">
-            <h4>${escapeHtml(sec.split.leftTitle)}</h4>
-            <ul class="clean-list">${sec.split.leftItems.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
-          </div>
-          <div class="split-card escalation">
-            <h4>${escapeHtml(sec.split.rightTitle)}</h4>
-            <ul class="clean-list">${sec.split.rightItems.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
-          </div>
-        </div>
-      `;
-    }
-
-    if (sec.example) {
-      inner += `
-        <div class="example-box">
-          <span class="tag">Practical Example</span><br>
-          ${escapeHtml(sec.example)}
-        </div>
-      `;
-    }
-
-    return `<div class="section-box">${inner}</div>`;
-  }).join("");
-
+  const isTemplatesChapter = ch.num === 12 || ch.title.toLowerCase().includes("template");
   const prevBtn = idx > 0
-    ? `<button type="button" onclick="navigateTo('chapter', ${idx - 1})">
-         <small>← PREVIOUS CHAPTER</small>
-         <span>${String(CHAPTERS[idx - 1].id).padStart(2, "0")}. ${escapeHtml(CHAPTERS[idx - 1].title)}</span>
-       </button>`
-    : `<button type="button" onclick="navigateTo('home')">
-         <small>← BACK TO INDEX</small>
-         <span>Handbook Overview</span>
-       </button>`;
+    ? `<button class="nav-step-btn" onclick="showChapter(${idx - 1})">&larr; Chapter ${String(chaptersData[idx - 1].num).padStart(2, "0")}: ${escapeHTML(chaptersData[idx - 1].title)}</button>`
+    : `<button class="nav-step-btn" onclick="goHome()">&larr; Handbook Overview</button>`;
+  const nextBtn = idx < chaptersData.length - 1
+    ? `<button class="nav-step-btn" onclick="showChapter(${idx + 1})">Chapter ${String(chaptersData[idx + 1].num).padStart(2, "0")}: ${escapeHTML(chaptersData[idx + 1].title)} &rarr;</button>`
+    : `<span></span>`;
 
-  const nextBtn = idx < CHAPTERS.length - 1
-    ? `<button type="button" class="next" onclick="navigateTo('chapter', ${idx + 1})">
-         <small>NEXT CHAPTER →</small>
-         <span>${String(CHAPTERS[idx + 1].id).padStart(2, "0")}. ${escapeHtml(CHAPTERS[idx + 1].title)}</span>
-       </button>`
-    : "";
-
-  contentEl.innerHTML = `
-    <div class="breadcrumb">HANDBOOK / CHAPTER ${numStr}</div>
-    <div class="eyebrow">CHAPTER ${numStr}</div>
-    <h1>${escapeHtml(ch.title)}</h1>
-    <p class="intro">${escapeHtml(ch.overview)}</p>
-    ${calloutsHtml}
-    ${sectionsHtml}
-    <div class="pager">${prevBtn}${nextBtn}</div>
-    <div class="footer">
-      <span>CHAPTER ${numStr} · ${escapeHtml(ch.title.toUpperCase())}</span>
-      <span>INTERNAL AFFAIRS DIVISION · VERSION 3.0</span>
-    </div>
-  `;
-}
-
-// ============================================================================
-// 9. RENDER CHAPTER 12: ALL 22 TEMPLATES WITH QUICK-FILL & COPY
-// ============================================================================
-function applyQuickFill(rawText) {
-  let result = rawText;
-  const qf = state.quickFill;
-  if (qf.caseNumber.trim()) {
-    result = result.replace(/\[Case Number\]/g, qf.caseNumber.trim());
-  }
-  if (qf.officerName.trim()) {
-    result = result.replace(/\[Officer Name\]/g, qf.officerName.trim());
-  }
-  if (qf.date.trim()) {
-    result = result.replace(/\[Date\]/g, qf.date.trim());
-  }
-  if (qf.allegation.trim()) {
-    result = result.replace(/\[Allegation\]/g, qf.allegation.trim());
-  }
-  if (qf.investigatorName.trim()) {
-    result = result.replace(/\[Investigator Name\]/g, qf.investigatorName.trim());
-  }
-  if (qf.recipientName.trim()) {
-    result = result
-      .replace(/\[Complainant Name\]/g, qf.recipientName.trim())
-      .replace(/\[Witness Name\]/g, qf.recipientName.trim())
-      .replace(/\[Recipient Name\]/g, qf.recipientName.trim())
-      .replace(/\[Interviewee Name\]/g, qf.recipientName.trim());
-  }
-  return result;
-}
-
-function renderTemplatesChapter(ch, idx) {
-  const categories = ["All", ...new Set(TEMPLATES.map(t => t.category))];
-  const filtered = state.templateCategory === "All"
-    ? TEMPLATES
-    : TEMPLATES.filter(t => t.category === state.templateCategory);
-
-  const pillsHtml = categories.map(cat => `
-    <button type="button" class="pill ${state.templateCategory === cat ? "active" : ""}"
-            onclick="setTemplateCategory('${escapeHtml(cat)}')">
-      ${escapeHtml(cat)}
-    </button>
-  `).join("");
-
-  const templatesHtml = filtered.map(tpl => {
-    const populated = applyQuickFill(tpl.body);
+  let sectionsHTML = ch.sections.map(sec => {
+    const stepsHTML = sec.steps && sec.steps.length
+      ? `<ol class="step-list">${sec.steps.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ol>`
+      : "";
+    const calloutHTML = sec.calloutText
+      ? `<div class="notice ${escapeHTML(sec.calloutType)}">
+           <strong>${sec.calloutType === "warning" ? "IMPORTANT WARNING" : sec.calloutType === "config" ? "COMMAND STAFF CONFIGURATION" : "DIVISION NOTE"}</strong>
+           <p>${escapeHTML(sec.calloutText)}</p>
+         </div>`
+      : "";
     return `
-      <div class="template" id="${tpl.id}">
-        <div class="template-head">
-          <div class="template-meta">
-            <span class="template-title">TEMPLATE ${tpl.num} — ${escapeHtml(tpl.title)}</span>
-            <span class="template-cat">${escapeHtml(tpl.category)} · ${escapeHtml(tpl.when)}</span>
-          </div>
-          <button type="button" class="copy" onclick="copyTemplateText(this, '${tpl.id}')">Copy text</button>
-        </div>
-        <pre id="pre-${tpl.id}">${escapeHtml(populated)}</pre>
+      <div class="section-box">
+        ${sec.title ? `<h3>${escapeHTML(sec.title)}</h3>` : ""}
+        ${sec.content ? `<p>${escapeHTML(sec.content)}</p>` : ""}
+        ${stepsHTML}
+        ${calloutHTML}
       </div>
     `;
   }).join("");
 
-  contentEl.innerHTML = `
-    <div class="breadcrumb">HANDBOOK / CHAPTER 12 / COMMUNICATION TEMPLATES</div>
-    <div class="eyebrow">CHAPTER 12 · STANDARDIZED CORRESPONDENCE</div>
-    <h1>${escapeHtml(ch.title)}</h1>
-    <p class="intro">${escapeHtml(ch.overview)}</p>
+  if (isTemplatesChapter) {
+    sectionsHTML += renderTemplatesSection();
+  }
 
-    <div class="quickfill-panel">
-      <div class="quickfill-header">
-        <h3>Optional Quick-Fill Placeholders (Live Preview)</h3>
-        <button type="button" class="btn-reset" onclick="resetQuickFill()">Reset Fields</button>
-      </div>
-      <div class="quickfill-grid">
-        <div class="qf-field">
-          <label for="qf-case">Case Number</label>
-          <input id="qf-case" type="text" placeholder="e.g., IA-2026-014" value="${escapeHtml(state.quickFill.caseNumber)}" oninput="updateQuickFill('caseNumber', this.value)">
-        </div>
-        <div class="qf-field">
-          <label for="qf-officer">Subject Officer Name</label>
-          <input id="qf-officer" type="text" placeholder="e.g., Ofc. J. Miller" value="${escapeHtml(state.quickFill.officerName)}" oninput="updateQuickFill('officerName', this.value)">
-        </div>
-        <div class="qf-field">
-          <label for="qf-date">Incident / Action Date</label>
-          <input id="qf-date" type="text" placeholder="e.g., May 14, 2026" value="${escapeHtml(state.quickFill.date)}" oninput="updateQuickFill('date', this.value)">
-        </div>
-        <div class="qf-field">
-          <label for="qf-allegation">Allegation</label>
-          <input id="qf-allegation" type="text" placeholder="e.g., Unprofessional Conduct" value="${escapeHtml(state.quickFill.allegation)}" oninput="updateQuickFill('allegation', this.value)">
-        </div>
-        <div class="qf-field">
-          <label for="qf-inv">IA Investigator Name</label>
-          <input id="qf-inv" type="text" placeholder="e.g., Det. R. Carter" value="${escapeHtml(state.quickFill.investigatorName)}" oninput="updateQuickFill('investigatorName', this.value)">
-        </div>
-        <div class="qf-field">
-          <label for="qf-rec">Complainant / Witness Name</label>
-          <input id="qf-rec" type="text" placeholder="e.g., Alex Morgan" value="${escapeHtml(state.quickFill.recipientName)}" oninput="updateQuickFill('recipientName', this.value)">
-        </div>
-      </div>
-    </div>
-
-    <div class="pill-bar" role="tablist" aria-label="Filter templates by category">
-      ${pillsHtml}
-    </div>
-
-    <div id="templates-list">${templatesHtml}</div>
-
-    <div class="callout config">
-      <strong>Command Staff Approval Reminder</strong>
-      <p>
-        Templates 13 (Administrative Leave), 17 (Written Warning), 18 (Suspension Notice), and 19 (Demotion Notice) must only be issued after documented Command Staff authorization.
-      </p>
-    </div>
-
-    <div class="pager">
-      <button type="button" onclick="navigateTo('chapter', ${idx - 1})">
-        <small>← PREVIOUS CHAPTER</small>
-        <span>11. ${escapeHtml(CHAPTERS[idx - 1].title)}</span>
-      </button>
-      <button type="button" class="next" onclick="navigateTo('home')">
-        <small>RETURN TO START →</small>
-        <span>Handbook Overview</span>
-      </button>
-    </div>
-
-    <div class="footer">
-      <span>CHAPTER 12 · TEMPLATES &amp; REFERENCES (22 STANDARD TEMPLATES)</span>
-      <span>INTERNAL AFFAIRS DIVISION · VERSION 3.0</span>
-    </div>
+  document.getElementById("content").innerHTML = `
+    <div class="breadcrumb">HANDBOOK / CHAPTER ${String(ch.num).padStart(2, "0")}</div>
+    <div class="eyebrow">CHAPTER ${String(ch.num).padStart(2, "0")}</div>
+    <h1>${escapeHTML(ch.title)}</h1>
+    <p class="intro">${escapeHTML(ch.subtitle)}</p>
+    <div class="rule"></div>
+    ${sectionsHTML}
+    <div class="chapter-nav">${prevBtn}${nextBtn}</div>
+    <div class="footer">CHAPTER ${String(ch.num).padStart(2, "0")} &middot; INTERNAL AFFAIRS DIVISION</div>
   `;
+  closeMenu();
+  window.scrollTo(0, 0);
+}
+
+// ============================================================================
+// TEMPLATES & QUICK-FILL
+// ============================================================================
+function applyQuickFill(text) {
+  let out = text;
+  Object.keys(quickFill).forEach(key => {
+    if (quickFill[key].trim()) {
+      out = out.split(key).join(quickFill[key].trim());
+    }
+  });
+  return out;
+}
+
+function updateQuickFill(placeholder, value) {
+  quickFill[placeholder] = value;
+  document.querySelectorAll(".template-pre").forEach(pre => {
+    const raw = decodeURIComponent(pre.dataset.raw);
+    pre.textContent = applyQuickFill(raw);
+  });
 }
 
 function setTemplateCategory(cat) {
-  state.templateCategory = cat;
-  renderTemplatesChapter(CHAPTERS[11], 11);
+  activeCategory = cat;
+  if (currentView.type === "chapter") {
+    showChapter(currentView.index, false);
+  }
 }
 
-function updateQuickFill(key, val) {
-  state.quickFill[key] = val;
-  const filtered = state.templateCategory === "All"
-    ? TEMPLATES
-    : TEMPLATES.filter(t => t.category === state.templateCategory);
-  filtered.forEach(tpl => {
-    const preEl = document.getElementById(`pre-${tpl.id}`);
-    if (preEl) {
-      preEl.textContent = applyQuickFill(tpl.body);
-    }
+function renderTemplatesSection(filterText = "") {
+  const categories = ["All", ...new Set(templatesData.map(t => t.category))];
+  const filtered = templatesData.filter(t => {
+    const matchesCat = activeCategory === "All" || t.category === activeCategory;
+    if (!filterText) return matchesCat;
+    const q = filterText.toLowerCase();
+    return (
+      t.title.toLowerCase().includes(q) ||
+      t.category.toLowerCase().includes(q) ||
+      t.whenToUse.toLowerCase().includes(q) ||
+      t.body.toLowerCase().includes(q)
+    );
+  });
+
+  const quickFillHTML = `
+    <div class="quickfill-bar">
+      <div class="quickfill-head">
+        <strong>OPTIONAL QUICK-FILL PLACEHOLDERS (AUTO-UPDATES ALL TEMPLATES BELOW)</strong>
+      </div>
+      <div class="quickfill-grid">
+        <input type="text" placeholder="[Officer Name]" value="${escapeHTML(quickFill["[Officer Name]"])}" oninput="updateQuickFill('[Officer Name]', this.value)">
+        <input type="text" placeholder="[Case Number]" value="${escapeHTML(quickFill["[Case Number]"])}" oninput="updateQuickFill('[Case Number]', this.value)">
+        <input type="text" placeholder="[Date]" value="${escapeHTML(quickFill["[Date]"])}" oninput="updateQuickFill('[Date]', this.value)">
+        <input type="text" placeholder="[Allegation]" value="${escapeHTML(quickFill["[Allegation]"])}" oninput="updateQuickFill('[Allegation]', this.value)">
+        <input type="text" placeholder="[Investigator Name]" value="${escapeHTML(quickFill["[Investigator Name]"])}" oninput="updateQuickFill('[Investigator Name]', this.value)">
+        <input type="text" placeholder="[Recipient Name]" value="${escapeHTML(quickFill["[Recipient Name]"])}" oninput="updateQuickFill('[Recipient Name]', this.value)">
+      </div>
+    </div>
+  `;
+
+  const pillsHTML = filterText ? "" : `
+    <div class="filter-pills">
+      ${categories.map(c => `
+        <button class="pill ${activeCategory === c ? "active" : ""}" onclick="setTemplateCategory('${escapeHTML(c)}')">${escapeHTML(c)}</button>
+      `).join("")}
+    </div>
+  `;
+
+  const cardsHTML = filtered.map(t => {
+    const renderedBody = applyQuickFill(t.body);
+    return `
+      <div class="template">
+        <div class="template-head">
+          <div class="template-meta">
+            <span class="template-cat">${escapeHTML(t.category)}</span>
+            <span class="template-title">${escapeHTML(t.title)}</span>
+          </div>
+          <button class="copy" onclick="copyTemplate(this)">Copy text</button>
+        </div>
+        ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${escapeHTML(t.whenToUse)}</div>` : ""}
+        <pre class="template-pre" data-raw="${encodeURIComponent(t.body)}">${escapeHTML(renderedBody)}</pre>
+      </div>
+    `;
+  }).join("");
+
+  return quickFillHTML + pillsHTML + (cardsHTML || `<p>No templates match your filter.</p>`);
+}
+
+function copyTemplate(btn) {
+  const pre = btn.closest(".template").querySelector("pre");
+  const text = pre.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = "Copy text";
+      btn.classList.remove("copied");
+    }, 1600);
+  }).catch(() => {
+    alert("Clipboard permission blocked. Please select the text and copy manually.");
   });
 }
 
-function resetQuickFill() {
-  state.quickFill = {
-    caseNumber: "",
-    officerName: "",
-    date: "",
-    allegation: "",
-    investigatorName: "",
-    recipientName: ""
-  };
-  renderTemplatesChapter(CHAPTERS[11], 11);
-}
-
 // ============================================================================
-// 10. CLIPBOARD COPY WITH RELIABLE FALLBACK
+// GLOBAL SEARCH & ROUTING
 // ============================================================================
-function copyTemplateText(button, tplId) {
-  const preEl = document.getElementById(`pre-${tplId}`);
-  if (!preEl) return;
-  const textToCopy = preEl.textContent;
-
-  const markCopied = () => {
-    const orig = button.textContent;
-    button.textContent = "Copied!";
-    button.classList.add("copied");
-    setTimeout(() => {
-      button.textContent = orig;
-      button.classList.remove("copied");
-    }, 1600);
-  };
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(textToCopy).then(markCopied).catch(() => fallbackCopy(textToCopy, markCopied));
-  } else {
-    fallbackCopy(textToCopy, markCopied);
-  }
-}
-
-function fallbackCopy(text, onSuccess) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.left = "-9999px";
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand("copy");
-    onSuccess();
-  } catch (err) {
-    console.error("Copy failed:", err);
-  }
-  document.body.removeChild(ta);
-}
-
-// ============================================================================
-// 11. LIVE GLOBAL SEARCH ACROSS ALL CHAPTERS & TEMPLATES
-// ============================================================================
-searchInputEl.addEventListener("input", (e) => {
-  const q = e.target.value.trim();
-  state.searchQuery = q;
-  searchClearEl.classList.toggle("visible", q.length > 0);
+function handleSearch(query) {
+  const clearBtn = document.getElementById("searchClear");
+  const q = query.trim().toLowerCase();
+  clearBtn.style.display = q ? "block" : "none";
 
   if (!q) {
-    if (state.view === "search") {
-      navigateTo("home");
-    }
+    if (currentView.type === "chapter") showChapter(currentView.index, false);
+    else goHome(false);
     return;
   }
 
-  state.view = "search";
-  updateActiveNav();
-  breadcrumbEl.textContent = "INTERNAL AFFAIRS / HANDBOOK / SEARCH";
-  renderSearchResults(q);
-});
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("topbarPath").textContent = "HANDBOOK / SEARCH RESULTS";
 
-function clearSearch() {
-  searchInputEl.value = "";
-  state.searchQuery = "";
-  searchClearEl.classList.remove("visible");
-  navigateTo("home");
-}
-
-function highlightMatch(text, query) {
-  const safeText = escapeHtml(text);
-  const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp(`(${safeQuery})`, "gi");
-  return safeText.replace(regex, "<mark>$1</mark>");
-}
-
-function extractSnippet(fullText, query, radius = 95) {
-  const clean = fullText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const idx = clean.toLowerCase().indexOf(query.toLowerCase());
-  if (idx === -1) return clean.slice(0, radius * 2) + (clean.length > radius * 2 ? "..." : "");
-  const start = Math.max(0, idx - radius);
-  const end = Math.min(clean.length, idx + query.length + radius);
-  return (start > 0 ? "..." : "") + clean.slice(start, end) + (end < clean.length ? "..." : "");
-}
-
-function renderSearchResults(query) {
-  const q = query.toLowerCase();
-  const results = [];
-
-  // Search Chapters & Sections
-  CHAPTERS.forEach((ch, idx) => {
-    const chapterText = [
-      ch.title,
-      ch.subtitle,
-      ch.overview,
-      ...(ch.callouts || []).map(c => `${c.title} ${c.body}`),
-      ...(ch.sections || []).map(s => [
-        s.title,
-        ...(s.paragraphs || []),
-        ...(s.bullets || []),
-        ...(s.steps || []),
-        ...(s.paragraphs2 || []),
-        s.example || "",
-        s.split ? `${s.split.leftTitle} ${s.split.leftItems.join(" ")} ${s.split.rightTitle} ${s.split.rightItems.join(" ")}` : ""
-      ].join(" "))
-    ].join(" ");
-
-    if (chapterText.toLowerCase().includes(q)) {
-      results.push({
-        type: `Chapter ${String(ch.id).padStart(2, "0")}`,
-        title: ch.title,
-        snippet: extractSnippet(chapterText, query),
-        action: () => navigateTo("chapter", idx)
-      });
+  const matchedSections = [];
+  chaptersData.forEach((ch, chIdx) => {
+    if (ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q)) {
+      matchedSections.push({ ch, chIdx, sec: null });
     }
+    ch.sections.forEach(sec => {
+      const hay = `${sec.title} ${sec.content} ${(sec.steps || []).join(" ")} ${sec.calloutText || ""}`.toLowerCase();
+      if (hay.includes(q)) {
+        matchedSections.push({ ch, chIdx, sec });
+      }
+    });
   });
 
-  // Search All 22 Templates
-  TEMPLATES.forEach((tpl) => {
-    const tplSearchable = `${tpl.title} ${tpl.category} ${tpl.when} ${tpl.body}`;
-    if (tplSearchable.toLowerCase().includes(q)) {
-      results.push({
-        type: `Template ${tpl.num} · ${tpl.category}`,
-        title: tpl.title,
-        snippet: extractSnippet(`${tpl.when} — ${tpl.body}`, query),
-        action: () => {
-          state.templateCategory = "All";
-          navigateTo("chapter", 11);
-          setTimeout(() => {
-            const target = document.getElementById(tpl.id);
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 50);
-        }
-      });
-    }
-  });
+  const matchedTemplates = templatesData.filter(t =>
+    `${t.category} ${t.title} ${t.whenToUse} ${t.body}`.toLowerCase().includes(q)
+  );
 
-  window._searchActions = results.map(r => r.action);
+  const chResultsHTML = matchedSections.map(item => `
+    <div class="section-box" style="cursor:pointer" onclick="clearSearch(); showChapter(${item.chIdx});">
+      <div class="eyebrow" style="margin-bottom:4px">CHAPTER ${String(item.ch.num).padStart(2, "0")} &middot; ${escapeHTML(item.ch.title)}</div>
+      <h3>${escapeHTML(item.sec ? item.sec.title : item.ch.title)}</h3>
+      <p>${escapeHTML(item.sec ? item.sec.content : item.ch.subtitle)}</p>
+    </div>
+  `).join("");
 
-  const cardsHtml = results.length
-    ? results.map((r, i) => `
-        <div class="search-result-card" onclick="window._searchActions[${i}]()">
-          <span class="search-badge">${escapeHtml(r.type)}</span>
-          <h3>${highlightMatch(r.title, query)}</h3>
-          <p>${highlightMatch(r.snippet, query)}</p>
+  const tmResultsHTML = matchedTemplates.map(t => `
+    <div class="template">
+      <div class="template-head">
+        <div class="template-meta">
+          <span class="template-cat">TEMPLATE &middot; ${escapeHTML(t.category)}</span>
+          <span class="template-title">${escapeHTML(t.title)}</span>
         </div>
-      `).join("")
-    : `<div class="section-box">
-         <h3>No matching sections or templates found</h3>
-         <p>Try searching for keywords like <strong>ride-along</strong>, <strong>sustained</strong>, <strong>administrative leave</strong>, <strong>evidence</strong>, <strong>witness</strong>, or <strong>command</strong>.</p>
-       </div>`;
+        <button class="copy" onclick="copyTemplate(this)">Copy text</button>
+      </div>
+      ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${escapeHTML(t.whenToUse)}</div>` : ""}
+      <pre class="template-pre" data-raw="${encodeURIComponent(t.body)}">${escapeHTML(applyQuickFill(t.body))}</pre>
+    </div>
+  `).join("");
 
-  contentEl.innerHTML = `
-    <div class="breadcrumb">SEARCH RESULTS</div>
+  document.getElementById("content").innerHTML = `
     <div class="eyebrow">GLOBAL HANDBOOK SEARCH</div>
-    <h1>Results for "${escapeHtml(query)}"</h1>
-    <p class="intro">Found ${results.length} matching chapter${results.length === 1 ? "" : "s"} and template${results.length === 1 ? "" : "s"}.</p>
+    <h1>Results for "${escapeHTML(query.trim())}"</h1>
+    <p class="intro">Found ${matchedSections.length} policy match(es) and ${matchedTemplates.length} template match(es).</p>
     <div class="rule"></div>
-    ${cardsHtml}
+    ${matchedSections.length ? `<h2>Matching Procedures &amp; Chapters</h2>${chResultsHTML}` : ""}
+    ${matchedTemplates.length ? `<h2>Matching Communication Templates</h2>${tmResultsHTML}` : ""}
+    ${(!matchedSections.length && !matchedTemplates.length) ? `<div class="notice"><strong>NO MATCHES FOUND</strong><p>Try searching for keywords like "complaint", "ride-along", "statement", "sustained", "leave", or "warning".</p></div>` : ""}
   `;
 }
 
-// ============================================================================
-// 12. INITIALIZE APPLICATION
-// ============================================================================
-buildSidebar();
-handleHashChange();
+function clearSearch() {
+  const input = document.getElementById("searchInput");
+  input.value = "";
+  document.getElementById("searchClear").style.display = "none";
+  if (currentView.type === "chapter") showChapter(currentView.index, false);
+  else goHome(false);
+}
+
+function handleHashRoute() {
+  const hash = window.location.hash.replace("#", "");
+  if (hash === "templates") {
+    const idx = chaptersData.findIndex(c => c.num === 12 || c.title.toLowerCase().includes("template"));
+    return showChapter(idx >= 0 ? idx : 0, false);
+  }
+  if (hash.startsWith("chapter-")) {
+    const num = parseInt(hash.replace("chapter-", ""), 10);
+    const idx = chaptersData.findIndex(c => c.num === num);
+    if (idx >= 0) return showChapter(idx, false);
+  }
+  goHome(false);
+}
+
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("backdrop").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("open");
+}
+
+window.addEventListener("hashchange", handleHashRoute);
+initHandbook();
 </script>
 </body>
 </html>
