@@ -274,6 +274,35 @@ p { color: var(--text-soft); line-height: 1.78; margin: 0 0 14px; }
 .card h3 { margin: 8px 0 6px; font-size: 15px; }
 .card p { font-size: 12px; margin: 0; color: var(--muted); }
 
+/* Data Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.handbook-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.handbook-table th {
+  background: var(--panel-alt);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.handbook-table td {
+  padding: 10px 14px;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.handbook-table tr:last-child td { border-bottom: 0; }
+.handbook-table tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+
 /* Chapter Sections */
 .section-box {
   background: var(--panel);
@@ -1337,6 +1366,15 @@ function escapeHTML(str) {
     .replace(/"/g, "&quot;");
 }
 
+function buildTableHTML(rows) {
+  if (!rows.length) return "";
+  const header = rows[0].map(h => `<th>${escapeHTML(h)}</th>`).join("");
+  const body = rows.slice(1).map(r =>
+    `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join("")}</tr>`
+  ).join("");
+  return `<div class="table-wrap"><table class="handbook-table"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 function renderSidebar() {
   const nav = document.getElementById("navigation");
   nav.innerHTML = "";
@@ -1376,7 +1414,7 @@ function goHome(updateHash = true) {
 
     <div class="notice">
       <strong>DIVISION MANDATE &amp; IMPARTIALITY</strong>
-      <p>Every Internal Affairs inquiry must be objective, evidence-based, and thoroughly documented. Investigators gather facts independently. Strikes require IA Command approval; terminations and suspensions longer than 5 days require OOTC approval.</p>
+      <p>Every Internal Affairs inquiry must be objective, evidence-based, and thoroughly documented. Investigators gather facts independently; formal sanctions and administrative leave require Command Staff approval.</p>
     </div>
 
     <h2>Handbook Chapters</h2>
@@ -1416,6 +1454,32 @@ function showChapter(idx, updateHash = true) {
     : `<span></span>`;
 
   let sectionsHTML = ch.sections.map(sec => {
+    let contentHTML = "";
+    if (sec.content) {
+      const lines = sec.content.split("\n");
+      let inTable = false;
+      let tableRows = [];
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+          inTable = true;
+          const cells = trimmed.slice(1, -1).split("|").map(c => c.trim());
+          if (!cells.every(c => /^[-:]+$/.test(c))) {
+            tableRows.push(cells);
+          }
+        } else {
+          if (inTable) {
+            contentHTML += buildTableHTML(tableRows);
+            tableRows = [];
+            inTable = false;
+          }
+          if (trimmed) contentHTML += `<p>${escapeHTML(trimmed)}</p>`;
+        }
+      });
+      if (inTable) contentHTML += buildTableHTML(tableRows);
+    }
+
     const stepsHTML = sec.steps && sec.steps.length
       ? `<ol class="step-list">${sec.steps.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ol>`
       : "";
@@ -1428,7 +1492,7 @@ function showChapter(idx, updateHash = true) {
     return `
       <div class="section-box">
         ${sec.title ? `<h3>${escapeHTML(sec.title)}</h3>` : ""}
-        ${sec.content ? `<p>${escapeHTML(sec.content)}</p>` : ""}
+        ${contentHTML}
         ${stepsHTML}
         ${calloutHTML}
       </div>
@@ -1543,118 +1607,3 @@ function copyTemplate(btn) {
   const pre = btn.closest(".template").querySelector("pre");
   const text = pre.textContent;
   navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = "Copied!";
-    btn.classList.add("copied");
-    setTimeout(() => {
-      btn.textContent = "Copy text";
-      btn.classList.remove("copied");
-    }, 1600);
-  }).catch(() => {
-    alert("Clipboard permission blocked. Please select the text and copy manually.");
-  });
-}
-
-// ============================================================================
-// GLOBAL SEARCH & ROUTING
-// ============================================================================
-function handleSearch(query) {
-  const clearBtn = document.getElementById("searchClear");
-  const q = query.trim().toLowerCase();
-  clearBtn.style.display = q ? "block" : "none";
-
-  if (!q) {
-    if (currentView.type === "chapter") showChapter(currentView.index, false);
-    else goHome(false);
-    return;
-  }
-
-  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-  document.getElementById("topbarPath").textContent = "HANDBOOK / SEARCH RESULTS";
-
-  const matchedSections = [];
-  chaptersData.forEach((ch, chIdx) => {
-    if (ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q)) {
-      matchedSections.push({ ch, chIdx, sec: null });
-    }
-    ch.sections.forEach(sec => {
-      const hay = `${sec.title} ${sec.content} ${(sec.steps || []).join(" ")} ${sec.calloutText || ""}`.toLowerCase();
-      if (hay.includes(q)) {
-        matchedSections.push({ ch, chIdx, sec });
-      }
-    });
-  });
-
-  const matchedTemplates = templatesData.filter(t =>
-    `${t.category} ${t.title} ${t.whenToUse} ${t.body}`.toLowerCase().includes(q)
-  );
-
-  const chResultsHTML = matchedSections.map(item => `
-    <div class="section-box" style="cursor:pointer" onclick="clearSearch(); showChapter(${item.chIdx});">
-      <div class="eyebrow" style="margin-bottom:4px">CHAPTER ${String(item.ch.num).padStart(2, "0")} &middot; ${escapeHTML(item.ch.title)}</div>
-      <h3>${escapeHTML(item.sec ? item.sec.title : item.ch.title)}</h3>
-      <p>${escapeHTML(item.sec ? item.sec.content : item.ch.subtitle)}</p>
-    </div>
-  `).join("");
-
-  const tmResultsHTML = matchedTemplates.map(t => `
-    <div class="template">
-      <div class="template-head">
-        <div class="template-meta">
-          <span class="template-cat">TEMPLATE &middot; ${escapeHTML(t.category)}</span>
-          <span class="template-title">${escapeHTML(t.title)}</span>
-        </div>
-        <button class="copy" onclick="copyTemplate(this)">Copy text</button>
-      </div>
-      ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${escapeHTML(t.whenToUse)}</div>` : ""}
-      <pre class="template-pre" data-raw="${encodeURIComponent(t.body)}">${escapeHTML(applyQuickFill(t.body))}</pre>
-    </div>
-  `).join("");
-
-  document.getElementById("content").innerHTML = `
-    <div class="eyebrow">GLOBAL HANDBOOK SEARCH</div>
-    <h1>Results for "${escapeHTML(query.trim())}"</h1>
-    <p class="intro">Found ${matchedSections.length} policy match(es) and ${matchedTemplates.length} template match(es).</p>
-    <div class="rule"></div>
-    ${matchedSections.length ? `<h2>Matching Procedures &amp; Chapters</h2>${chResultsHTML}` : ""}
-    ${matchedTemplates.length ? `<h2>Matching Communication Templates</h2>${tmResultsHTML}` : ""}
-    ${(!matchedSections.length && !matchedTemplates.length) ? `<div class="notice"><strong>NO MATCHES FOUND</strong><p>Try searching for keywords like "complaint", "ride-along", "statement", "sustained", "leave", or "warning".</p></div>` : ""}
-  `;
-}
-
-function clearSearch() {
-  const input = document.getElementById("searchInput");
-  input.value = "";
-  document.getElementById("searchClear").style.display = "none";
-  if (currentView.type === "chapter") showChapter(currentView.index, false);
-  else goHome(false);
-}
-
-function handleHashRoute() {
-  const hash = window.location.hash.replace("#", "");
-  if (hash === "templates") {
-    const idx = chaptersData.findIndex(c => c.num === 12 || c.title.toLowerCase().includes("template"));
-    return showChapter(idx >= 0 ? idx : 0, false);
-  }
-  if (hash.startsWith("chapter-")) {
-    const num = parseInt(hash.replace("chapter-", ""), 10);
-    const idx = chaptersData.findIndex(c => c.num === num);
-    if (idx >= 0) return showChapter(idx, false);
-  }
-  goHome(false);
-}
-
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("backdrop").classList.toggle("open");
-}
-
-function closeMenu() {
-  document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("backdrop").classList.remove("open");
-}
-
-window.addEventListener("hashchange", handleHashRoute);
-initHandbook();
-</script>
-</body>
-</html>
