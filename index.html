@@ -1607,3 +1607,118 @@ function copyTemplate(btn) {
   const pre = btn.closest(".template").querySelector("pre");
   const text = pre.textContent;
   navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = "Copy text";
+      btn.classList.remove("copied");
+    }, 1600);
+  }).catch(() => {
+    alert("Clipboard permission blocked. Please select the text and copy manually.");
+  });
+}
+
+// ============================================================================
+// GLOBAL SEARCH & ROUTING
+// ============================================================================
+function handleSearch(query) {
+  const clearBtn = document.getElementById("searchClear");
+  const q = query.trim().toLowerCase();
+  clearBtn.style.display = q ? "block" : "none";
+
+  if (!q) {
+    if (currentView.type === "chapter") showChapter(currentView.index, false);
+    else goHome(false);
+    return;
+  }
+
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("topbarPath").textContent = "HANDBOOK / SEARCH RESULTS";
+
+  const matchedSections = [];
+  chaptersData.forEach((ch, chIdx) => {
+    if (ch.title.toLowerCase().includes(q) || ch.subtitle.toLowerCase().includes(q)) {
+      matchedSections.push({ ch, chIdx, sec: null });
+    }
+    ch.sections.forEach(sec => {
+      const hay = `${sec.title} ${sec.content} ${(sec.steps || []).join(" ")} ${sec.calloutText || ""}`.toLowerCase();
+      if (hay.includes(q)) {
+        matchedSections.push({ ch, chIdx, sec });
+      }
+    });
+  });
+
+  const matchedTemplates = templatesData.filter(t =>
+    `${t.category} ${t.title} ${t.whenToUse} ${t.body}`.toLowerCase().includes(q)
+  );
+
+  const chResultsHTML = matchedSections.map(item => `
+    <div class="section-box" style="cursor:pointer" onclick="clearSearch(); showChapter(${item.chIdx});">
+      <div class="eyebrow" style="margin-bottom:4px">CHAPTER ${String(item.ch.num).padStart(2, "0")} &middot; ${escapeHTML(item.ch.title)}</div>
+      <h3>${escapeHTML(item.sec ? item.sec.title : item.ch.title)}</h3>
+      <p>${escapeHTML(item.sec ? item.sec.content : item.ch.subtitle)}</p>
+    </div>
+  `).join("");
+
+  const tmResultsHTML = matchedTemplates.map(t => `
+    <div class="template">
+      <div class="template-head">
+        <div class="template-meta">
+          <span class="template-cat">TEMPLATE &middot; ${escapeHTML(t.category)}</span>
+          <span class="template-title">${escapeHTML(t.title)}</span>
+        </div>
+        <button class="copy" onclick="copyTemplate(this)">Copy text</button>
+      </div>
+      ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${escapeHTML(t.whenToUse)}</div>` : ""}
+      <pre class="template-pre" data-raw="${encodeURIComponent(t.body)}">${escapeHTML(applyQuickFill(t.body))}</pre>
+    </div>
+  `).join("");
+
+  document.getElementById("content").innerHTML = `
+    <div class="eyebrow">GLOBAL HANDBOOK SEARCH</div>
+    <h1>Results for "${escapeHTML(query.trim())}"</h1>
+    <p class="intro">Found ${matchedSections.length} policy match(es) and ${matchedTemplates.length} template match(es).</p>
+    <div class="rule"></div>
+    ${matchedSections.length ? `<h2>Matching Procedures &amp; Chapters</h2>${chResultsHTML}` : ""}
+    ${matchedTemplates.length ? `<h2>Matching Communication Templates</h2>${tmResultsHTML}` : ""}
+    ${(!matchedSections.length && !matchedTemplates.length) ? `<div class="notice"><strong>NO MATCHES FOUND</strong><p>Try searching for keywords like "complaint", "ride-along", "statement", "sustained", "leave", or "warning".</p></div>` : ""}
+  `;
+}
+
+function clearSearch() {
+  const input = document.getElementById("searchInput");
+  input.value = "";
+  document.getElementById("searchClear").style.display = "none";
+  if (currentView.type === "chapter") showChapter(currentView.index, false);
+  else goHome(false);
+}
+
+function handleHashRoute() {
+  const hash = window.location.hash.replace("#", "");
+  if (hash === "templates") {
+    const idx = chaptersData.findIndex(c => c.num === 12 || c.title.toLowerCase().includes("template"));
+    return showChapter(idx >= 0 ? idx : 0, false);
+  }
+  if (hash.startsWith("chapter-")) {
+    const num = parseInt(hash.replace("chapter-", ""), 10);
+    const idx = chaptersData.findIndex(c => c.num === num);
+    if (idx >= 0) return showChapter(idx, false);
+  }
+  goHome(false);
+}
+
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("backdrop").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("open");
+}
+
+window.addEventListener("hashchange", handleHashRoute);
+initHandbook();
+</script>
+</body>
+</html>
