@@ -106,6 +106,12 @@ button, input, select { font: inherit; }
   font-size: 11px;
   min-width: 20px;
 }
+.nav-tag {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+}
 .sidebar-footer {
   border-top: 1px solid var(--border);
   margin-top: 18px;
@@ -1389,9 +1395,14 @@ function renderSidebar() {
 
   const homeBtn = document.createElement("button");
   homeBtn.id = "nav-home";
-  homeBtn.innerHTML = `<span class="nav-num">00</span><span>Handbook Overview</span>`;
+  homeBtn.innerHTML = `<span class="nav-num">1</span><span>Handbook Overview</span><span class="nav-tag">HOME</span>`;
   homeBtn.onclick = () => goHome();
   nav.appendChild(homeBtn);
+
+  const divider = document.createElement("div");
+  divider.className = "nav-label";
+  divider.textContent = "CHAPTERS";
+  nav.appendChild(divider);
 
   chaptersData.forEach((ch, idx) => {
     const btn = document.createElement("button");
