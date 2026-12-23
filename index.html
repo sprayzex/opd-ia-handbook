@@ -1636,7 +1636,7 @@ function renderTemplatesSection(filterText = "") {
           </div>
           <button class="copy" onclick="copyTemplate(this)">Copy text</button>
         </div>
-        ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${escapeHTML(t.whenToUse)}</div>` : ""}
+        ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${formatRichText(t.whenToUse)}</div>` : ""}
         <pre class="template-pre" data-raw="${encodeURIComponent(t.body)}">${escapeHTML(renderedBody)}</pre>
       </div>
     `;
@@ -1711,7 +1711,7 @@ function handleSearch(query) {
         </div>
         <button class="copy" onclick="copyTemplate(this)">Copy text</button>
       </div>
-      ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${escapeHTML(t.whenToUse)}</div>` : ""}
+      ${t.whenToUse ? `<div class="template-use"><strong>When to use:</strong> ${formatRichText(t.whenToUse)}</div>` : ""}
       <pre class="template-pre" data-raw="${encodeURIComponent(t.body)}">${escapeHTML(applyQuickFill(t.body))}</pre>
     </div>
   `).join("");
