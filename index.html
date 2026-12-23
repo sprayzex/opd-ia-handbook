@@ -805,7 +805,7 @@ const FALLBACK_CHAPTERS = [
     ]
   },
   {
-    num: 12,
+    num: "A",
     title: "Templates & References",
     subtitle: "Standardized, copy-ready IA communications for every stage",
     sections: []
@@ -1276,7 +1276,7 @@ function parseCSV(text) {
 function buildChaptersFromRows(rows) {
   const map = new Map();
   rows.forEach(r => {
-    const num = parseInt(r.chapter_num, 10) || (map.size + 1);
+      const num = String(r.chapter_num || (map.size + 1)).trim();
     if (!map.has(num)) {
       map.set(num, {
         num: num,
@@ -1445,7 +1445,7 @@ function showChapter(idx, updateHash = true) {
   document.getElementById("topbarPath").textContent = `HANDBOOK / CHAPTER ${String(ch.num).padStart(2, "0")}`;
   if (updateHash) history.replaceState(null, "", `#chapter-${ch.num}`);
 
-  const isTemplatesChapter = ch.num === 12 || ch.title.toLowerCase().includes("template");
+  const isTemplatesChapter = String(ch.num).toUpperCase() === "A" || ch.title.toLowerCase().includes("template");
   const prevBtn = idx > 0
     ? `<button class="nav-step-btn" onclick="showChapter(${idx - 1})">&larr; Chapter ${String(chaptersData[idx - 1].num).padStart(2, "0")}: ${escapeHTML(chaptersData[idx - 1].title)}</button>`
     : `<button class="nav-step-btn" onclick="goHome()">&larr; Handbook Overview</button>`;
@@ -1695,14 +1695,16 @@ function clearSearch() {
 
 function handleHashRoute() {
   const hash = window.location.hash.replace("#", "");
-  if (hash === "templates") {
-    const idx = chaptersData.findIndex(c => c.num === 12 || c.title.toLowerCase().includes("template"));
+    if (hash === "templates") {
+    const idx = chaptersData.findIndex(c => String(c.num).toUpperCase() === "A" || c.title.toLowerCase().includes("template"));
     return showChapter(idx >= 0 ? idx : 0, false);
   }
   if (hash.startsWith("chapter-")) {
-    const num = parseInt(hash.replace("chapter-", ""), 10);
-    const idx = chaptersData.findIndex(c => c.num === num);
+    const id = hash.replace("chapter-", "").toUpperCase();
+    const idx = chaptersData.findIndex(c => String(c.num).toUpperCase() === id);
     if (idx >= 0) return showChapter(idx, false);
+  }
+
   }
   goHome(false);
 }
