@@ -1380,11 +1380,15 @@ function escapeHTML(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatRichText(str) {
+  return escapeHTML(str).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+
 function buildTableHTML(rows) {
   if (!rows.length) return "";
-  const header = rows[0].map(h => `<th>${escapeHTML(h)}</th>`).join("");
+  const header = rows[0].map(h => `<th>${formatRichText(h)}</th>`).join("");
   const body = rows.slice(1).map(r =>
-    `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join("")}</tr>`
+    `<tr>${r.map(c => `<td>${formatRichText(c)}</td>`).join("")}</tr>`
   ).join("");
   return `<div class="table-wrap"><table class="handbook-table"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -1494,19 +1498,19 @@ function showChapter(idx, updateHash = true) {
             tableRows = [];
             inTable = false;
           }
-          if (trimmed) contentHTML += `<p>${escapeHTML(trimmed)}</p>`;
+          if (trimmed) contentHTML += `<p>${formatRichText(trimmed)}</p>`;
         }
       });
       if (inTable) contentHTML += buildTableHTML(tableRows);
     }
 
     const stepsHTML = sec.steps && sec.steps.length
-      ? `<ol class="step-list">${sec.steps.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ol>`
+      ? `<ol class="step-list">${sec.steps.map(s => `<li>${formatRichText(s)}</li>`).join("")}</ol>`
       : "";
     const calloutHTML = sec.calloutText
       ? `<div class="notice ${escapeHTML(sec.calloutType)}">
            <strong>${sec.calloutType === "warning" ? "IMPORTANT WARNING" : sec.calloutType === "config" ? "COMMAND STAFF CONFIGURATION" : "DIVISION NOTE"}</strong>
-           <p>${escapeHTML(sec.calloutText)}</p>
+           <p>${formatRichText(sec.calloutText)}</p>
          </div>`
       : "";
     return `
@@ -1676,7 +1680,7 @@ function handleSearch(query) {
     <div class="section-box" style="cursor:pointer" onclick="clearSearch(); showChapter(${item.chIdx});">
       <div class="eyebrow" style="margin-bottom:4px">CHAPTER ${escapeHTML(formatChapterLabel(item.ch.num))} &middot; ${escapeHTML(item.ch.title)}</div>
       <h3>${escapeHTML(item.sec ? item.sec.title : item.ch.title)}</h3>
-      <p>${escapeHTML(item.sec ? item.sec.content : item.ch.subtitle)}</p>
+      <p>${formatRichText(item.sec ? item.sec.content : item.ch.subtitle)}</p>
     </div>
   `).join("");
 
